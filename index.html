@@ -117,13 +117,25 @@ section{padding:76px 0}.section-head{display:flex;align-items:end;justify-conten
 /* Consistent, high-contrast established-year labels on all team cards */
 .team-card .team-est-pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;background:#172338;color:#fff;font-size:11px;font-weight:900;letter-spacing:.035em;line-height:1.2;padding:8px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.team-card .team-est-pill{font-size:10px;padding:7px 9px;letter-spacing:0}.team-top{gap:6px}}
+
+/* SWL social channel buttons: visible on desktop and mobile */
+.swl-social-header{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.swl-social-link{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff55;border-radius:9px;color:#fff;transition:background .2s,border-color .2s}
+.swl-social-link svg{width:19px;height:19px;display:block}
+.swl-social-link:hover,.swl-social-link:focus-visible{background:#e23d45;border-color:#e23d45;outline-offset:3px}
+.navlinks .swl-mobile-social{display:none}
+@media(max-width:1180px){.nav{gap:12px}.navlinks{gap:11px;font-size:12px}.nav-cta{padding:10px 11px}}
+@media(max-width:1050px){.nav-actions{display:none}}
+@media(max-width:900px){.nav{gap:12px}.swl-social-header{margin-left:auto}.navlinks .swl-mobile-social{display:block}}
+@media(max-width:400px){.swl-social-link{width:32px;height:32px}.brand strong{font-size:10px}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap"><span><i class="live-dot"></i>Official League Headquarters</span><span>Play hard. Play fair. Play Sandlot.</span></div></div>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#home" aria-label="SWL home"><div class="logo"><img src="swl-logo.png" alt="SWL official logo" width="130" height="68"></div><div><strong>SANDLOT WIFFLE BALL</strong><small>LEAGUE · EST. 2022</small></div></a>
-<nav class="navlinks" id="navlinks"><a href="#standings">Standings</a><a href="#teams">Teams</a><a href="#schedule">Schedule</a><a href="#videos">Videos</a><a href="#stats">Stats</a><a href="#playoffs">Playoffs</a><a href="history.html">History</a><a href="/gamecenter/">GameCenter</a><a href="#sponsors">Sponsors</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#standings">Standings</a><a href="#teams">Teams</a><a href="#schedule">Schedule</a><a href="#videos">Videos</a><a href="#stats">Stats</a><a href="#playoffs">Playoffs</a><a href="history.html">History</a><a href="/gamecenter/">GameCenter</a><a href="#sponsors">Sponsors</a><a class="swl-mobile-social" href="https://www.instagram.com/sandlotwiffleballleague/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="swl-mobile-social" href="https://www.youtube.com/@SandlotWiffleballLeague" target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav>
+<div class="swl-social-header" aria-label="SWL social media"><a class="swl-social-link" href="https://www.instagram.com/sandlotwiffleballleague/" target="_blank" rel="noopener noreferrer" aria-label="SWL Instagram" title="SWL Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="swl-social-link" href="https://www.youtube.com/@SandlotWiffleballLeague" target="_blank" rel="noopener noreferrer" aria-label="SWL YouTube" title="SWL YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a></div>
 <div class="nav-actions"><a class="nav-cta join-cta" href="#join">JOIN THE LEAGUE ↗</a><a class="nav-cta" href="#sponsors">SPONSOR SWL ↗</a></div><button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰ Menu</button>
 </div></header>
 <main id="home">
