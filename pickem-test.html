@@ -1,617 +1,401 @@
-// SWL Pick'em — Stage 6: virtual series parlays, futures, predictions and team ratings.
-const CLIENT_ID = '996244461432-vlrc9b4h47env2e3il0gg9vgep8jmtec.apps.googleusercontent.com';
-const ORIGINS = new Set(['https://sandlotwiffleballleague.com','https://www.sandlotwiffleballleague.com']);
-const JWKS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
-const encoder = new TextEncoder();
-const now = () => Math.floor(Date.now()/1000);
-const hex = bytes => Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
-const random = () => hex(crypto.getRandomValues(new Uint8Array(32)));
-const hash = async value => hex(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value))));
-const tokenShape = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
-class HttpError extends Error { constructor(status,message){super(message);this.status=status;} }
-const reject = (status,message) => {throw new HttpError(status,message);};
-function decodeBase64(value) {
-  if (!/^[A-Za-z0-9_-]+$/.test(value) || value.length%4===1) throw Error('Malformed encoding');
-  return Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-value.length%4)%4)),c=>c.charCodeAt(0));
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101827">
+<title>SWL Pick'em | 2027 Season</title>
+<style>
+:root{color-scheme:light;--navy:#101827;--navy2:#1e2d43;--red:#d93744;--cream:#f5f1e8;--paper:#fff;--ink:#182132;--muted:#697587;--line:#e0e4e9;--gold:#f3c66c;--green:#16754e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,select{cursor:pointer}button{border:0;background:var(--red);color:white;border-radius:8px;padding:10px 13px;font-weight:800}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4a91dd;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.nav{background:#0b111c;color:white;border-bottom:1px solid #ffffff15}.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:66px;height:46px;object-fit:contain}.brand b{display:block;font-size:12px;letter-spacing:.07em}.brand small{font-size:10px;color:#b6c3d4;letter-spacing:.1em}.home-link{font-size:12px;color:#c6d0dd;white-space:nowrap}.hero{background:linear-gradient(112deg,#101827,#1d3049 75%,#2a3e59);color:white;border-bottom:4px solid var(--red);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:480px;height:480px;border:1px solid #ffffff0e;border-radius:50%;box-shadow:0 0 0 36px #ffffff06,0 0 0 72px #ffffff05;pointer-events:none}.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:47px 0 43px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.17em;font-weight:900;color:#ff8389}h1{font-size:clamp(42px,6.5vw,76px);line-height:.98;letter-spacing:-.065em;margin:10px 0 13px;font-weight:950}h1 span{color:var(--gold)}.hero p{margin:0;color:#c6d0dd;max-width:550px}.wallet{width:290px;flex:0 0 290px;padding:20px 24px;background:#ffffff0b;border:1px solid #ffffff22;border-radius:14px}.wallet-label{font-size:11px;color:#b9c5d6;font-weight:750;text-transform:uppercase;letter-spacing:.1em}.wallet-num{font-size:39px;line-height:1.2;letter-spacing:-.05em;color:var(--gold);font-weight:950;margin:3px 0;overflow-wrap:anywhere}.wallet-num small{font-size:14px;letter-spacing:0}.wallet-foot{color:#b9c5d6;font-size:11px}.wallet-link{color:var(--gold);background:transparent;padding:7px 0 0;text-align:left;font-size:12px}.toolbar{background:white;border-bottom:1px solid var(--line)}.toolbar-inner{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:62px}.tabs{display:flex;gap:26px;overflow:auto;white-space:nowrap;min-width:0}.tab{background:none;color:var(--muted);border-bottom:3px solid transparent;border-radius:0;padding:20px 0 17px;font-weight:800;font-size:13px;flex-shrink:0}.tab.active{color:var(--navy);border-color:var(--red)}.secondary{background:white;border:1px solid #cbd3dd;color:var(--navy);font-size:12px;font-weight:750}.secondary:hover{background:#f2f4f7}#viewSlip{flex-shrink:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:32px 0 60px;align-items:start}.content{min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.card{background:white;border:1px solid var(--line);padding:22px;border-radius:14px;box-shadow:0 4px 14px #10182706}.card h2,.schedule-head h2{font-size:28px;letter-spacing:-.045em;line-height:1.2;margin:0 0 5px}.card p{margin:8px 0}.small{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:13px;margin:0 0 12px;color:var(--muted);overflow-wrap:anywhere}.status:empty{display:none}.status.success{color:var(--green)}.status.error,#pickMessage:not(:empty){color:#ae2633}.status.success:not(:empty),.status.error:not(:empty){padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.filters label{font-size:12px;color:var(--muted)}label{display:block;font-weight:800;font-size:12px;margin-bottom:5px}input,select{display:block;width:100%;background:white;border:1px solid #cbd3dd;border-radius:8px;color:var(--ink);padding:10px 12px}select{margin-top:4px}.matches{display:grid;gap:12px;margin:16px 0}.match{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;box-shadow:0 4px 12px #10182704}.featured{background:linear-gradient(110deg,#18263b,#283d5a);color:white;border-color:#253954;box-shadow:0 12px 26px #10182713;padding:20px}.match-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted)}.match-state{color:var(--green);font-weight:850}.match-state.closed{color:#b8303a}.featured .match-head{color:#c5d1e0}.featured .match-state{color:var(--gold)}.duel{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:8px;align-items:center;margin:20px 0}.club{display:flex;align-items:center;gap:12px;min-width:0}.duel .club:last-child{flex-direction:row-reverse;text-align:right}.crest{width:46px;height:46px;flex:0 0 46px;border-radius:9px;background:#e9edf2;display:grid;place-items:center;overflow:hidden}.featured .crest{width:58px;height:58px;flex-basis:58px;background:#ffffff16}.crest img{width:100%;height:100%;object-fit:contain;grid-area:1/1}.crest-fallback{grid-area:1/1;font-weight:950;font-size:13px}.team-name{line-height:1.18;font-size:15px;overflow-wrap:anywhere}.featured .team-name{font-size:18px}.versus{font-size:11px;color:var(--muted);font-weight:900;text-align:center}.match-note{font-size:11px;color:var(--muted);margin:0 0 9px}.game-details{font-size:12px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.game-details summary{cursor:pointer;font-weight:750}.game-line{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;color:var(--muted);margin-top:6px}.game-line strong{font-size:11px;text-align:right;color:var(--ink)}.featured .versus,.featured .match-note,.featured .game-line{color:#b9c7d9}.featured .game-details,.featured .game-line{border-color:#ffffff25}.featured .game-line strong{color:white}
+.markets h3{font-size:12px;margin:12px 0 8px}.market-grid,.futures-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.market-btn,.future-option{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#f8f9fb;border:1px solid #dce2eb;color:var(--ink);padding:12px;font-size:13px;min-height:55px;min-width:0;white-space:normal}.market-btn strong,.future-rate{font-size:17px;color:var(--navy);white-space:nowrap;font-weight:900}.market-btn:hover,.market-btn.selected,.future-option:hover,.future-option.selected{border-color:var(--red);background:#fff2f3}.featured .market-btn{background:#ffffff12;color:white;border-color:#ffffff29}.featured .market-btn strong{color:var(--gold)}.featured .market-btn:hover,.featured .market-btn.selected{border-color:var(--gold);background:#ffffff24}.future-caption{min-width:0}.future-caption .small{display:block;margin-left:58px}.future-option .team-name{font-size:13px}.future-option .crest{width:40px;height:40px;flex-basis:40px}
+.sidebar{display:grid;gap:16px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #10182707}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:white;padding:15px 18px}.panel-head h3{font-size:15px;margin:0;font-weight:850}.panel-head small{color:#bac7d6;font-size:11px}.panel-body{padding:18px}.panel-body .card{padding:0;border:0;box-shadow:none;margin:0}.panel-body .card h2{font-size:18px}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:12px;line-height:1.65}.empty b{display:block;color:var(--ink);font-size:14px;margin:7px 0}.empty-icon{display:grid;place-items:center;width:44px;height:44px;margin:auto;background:#edf0f4;border-radius:50%;font-size:25px;color:#8b98aa}.balance{color:var(--green);font-size:33px;font-weight:950;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.balance-label{font-size:11px;color:var(--muted);font-weight:750}.divider{border:0;border-top:1px solid var(--line);margin:16px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.panel-body .actions button{flex:1}.panel-body input{min-width:0}.panel-body #googleButton{max-width:100%;overflow:hidden}.panel-body #googleButton iframe{max-width:100%}#pickTitle{font-size:20px;letter-spacing:-.03em;line-height:1.25;margin:0 0 5px}#pickMatch{margin:0 0 16px}#stake{font-size:19px;font-weight:800}.return{background:#edf6f0;color:#186b47;padding:13px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:10px}.return small{display:block;font-size:10px}.return strong{font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#pickMessage{font-size:12px;overflow-wrap:anywhere}#pickMessage:empty{display:none}.rankrow{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #edf0f3}.rankrow:last-child{border:0}.rank{color:#697587;font-weight:900;width:19px;text-align:center}.rankrow:first-child .rank{color:#9b6819}.avatar{display:grid;place-items:center;background:#e9edf2;border-radius:50%;height:31px;width:31px;flex:0 0 31px;color:var(--navy);font-size:11px;font-weight:900}.rankrow strong{flex:1;font-size:12px;overflow-wrap:anywhere;min-width:0}.rankrow b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--green)}.full{width:100%;margin-top:10px}.notice{padding:14px 18px;background:#fff9ed;border:1px solid #eadbb9;border-radius:10px;color:#66532f;font-size:12px;line-height:1.5}.history-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-top:1px solid var(--line);padding:13px 0}.history-row p{margin:4px 0}.won{color:var(--green)}.leader-scroll{overflow-x:auto}.leader-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}.leader-table th,.leader-table td{padding:12px 8px;text-align:left;border-top:1px solid var(--line)}.leader-table th{font-size:11px;color:var(--muted);white-space:nowrap}.leader-table .point-cell{text-align:right;font-variant-numeric:tabular-nums}.leader-name{overflow-wrap:anywhere;max-width:180px;font-weight:700}.leader-total{color:var(--green);font-weight:800}.leader-rank{font-weight:800}.leader-table tbody tr:nth-child(-n+3) .leader-rank{color:#9b6819}.footer{background:#0b111c;color:#aab5c6;font-size:11px;padding:22px 0}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.crest[data-team=biscuits]{background:#d92f3a;color:#fff}.crest[data-team=sluggers]{background:#ffdf35;color:#244f91}.crest[data-team=pitchers]{background:#f58220;color:#171717}.crest[data-team=hammerheads]{background:#8ed8f8;color:#174563}.crest[data-team=curve-ballers]{background:#4a256e;color:#ffd766}.crest[data-team=brew-crew]{background:#2457a6;color:#ffdf35}.crest[data-team=flamingos]{background:#ed94bd;color:#631337}.crest[data-team=vipes]{background:#bce83b;color:#131a10}.crest[data-team=peacocks]{background:#127d81;color:white}.crest[data-team=sea-robbers]{background:#124b67;color:white}.crest:has(img){background:#fff}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr) 290px;gap:16px}.wrap{width:calc(100% - 28px)}.wallet{width:245px;flex-basis:245px}.team-name,.featured .team-name{font-size:14px}.featured .crest{width:46px;height:46px;flex-basis:46px}.hero-inner{padding:32px 0}.nav-inner{min-height:65px}.futures-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.layout{grid-template-columns:1fr;padding-top:22px}.sidebar{position:static;max-height:none;overflow:visible}.hero-inner{align-items:stretch;flex-direction:column;gap:18px}.wallet{width:100%;flex-basis:auto;padding:14px 16px}.wallet-num{font-size:31px}.tabs{gap:16px}.tab{font-size:12px}.toolbar-inner{gap:8px}.card{padding:16px}.match,.featured{padding:15px}.duel{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}.club{gap:7px}.crest,.featured .crest{width:42px;height:42px;flex-basis:42px}.team-name,.featured .team-name{font-size:13px}.market-btn{padding:9px;font-size:12px}.market-btn strong,.future-rate{font-size:15px}.brand b{font-size:10px}.brand img{width:50px}.home-link{font-size:11px}.footer .wrap{flex-direction:column}.futures-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.futures-grid{grid-template-columns:1fr}.market-grid{gap:6px}.market-btn{padding:8px;font-size:11px}.market-btn strong{font-size:14px}.team-name,.featured .team-name{font-size:12px}.crest,.featured .crest{width:35px;height:35px;flex-basis:35px}.card h2,.schedule-head h2{font-size:24px}.nav-inner{gap:8px}.brand{gap:6px}}
+.slip-legs{display:grid;gap:8px;margin:12px 0}.slip-leg{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px}.slip-leg>div{min-width:0;flex:1}.slip-leg strong{display:block;font-size:13px;line-height:1.4}.slip-leg .small{display:block;margin-top:3px}.slip-odds{color:var(--green);font-size:15px;font-weight:900;white-space:nowrap}.slip-remove{background:#f0f2f5;color:var(--ink);padding:3px 8px;font-size:17px;line-height:1.4}.slip-rate{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;border-top:1px solid var(--line);padding:10px 0}.slip-rate strong{font-size:22px;color:var(--green)}.history-legs{margin:8px 0;padding-left:18px;font-size:12px}.history-legs li{margin:4px 0;overflow-wrap:anywhere}.slip-more{width:100%;margin:0 0 12px}.toolbar{position:sticky;top:0;z-index:5}.sidebar{top:78px;max-height:calc(100vh - 94px)}#slipPanel,#matchupsSection,#accountPanel,#status{scroll-margin-top:80px}@media(max-width:700px){.sidebar{max-height:none;position:static}.slip-more{display:block}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="index.html"><img src="swl-logo.png" alt="SWL" onerror="this.hidden=true"><div><b>SANDLOT WIFFLE BALL LEAGUE</b><small>EST. 2022</small></div></a><a class="home-link" href="index.html">← League home</a></div></header>
+<section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">2027 season · Fan predictions</div><h1>SWL <span>PICK'EM.</span></h1><p>Make your picks, follow the games and compete for the top spot on the league leaderboard. All points are virtual, just for fun.</p></div><div class="wallet"><div class="wallet-label">Your virtual balance</div><div class="wallet-num"><span id="heroBalance">—</span> <small>PTS</small></div><div id="heroCredit" class="wallet-foot">Sign in to receive your starting points.</div><button class="wallet-link" id="heroAccount" type="button">Sign in with Google →</button></div></div></section>
+<nav class="toolbar"><div class="wrap toolbar-inner"><div class="tabs" aria-label="Pick'em sections"><button type="button" class="tab active" data-view="series" aria-pressed="true">Series predictions</button><button type="button" class="tab" data-view="futures" aria-pressed="false">Season futures</button><button type="button" class="tab" data-view="history" aria-pressed="false">My picks</button><button type="button" class="tab" data-view="leaderboard" aria-pressed="false">Leaderboard</button></div><button class="secondary" id="viewSlip" type="button">Slip (0)</button></div></nav>
+<main class="wrap layout"><div class="content">
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div id="view-series"><section class="schedule" id="matchupsSection">
+<div class="row schedule-head"><div><h2>2027 Series</h2><p id="scheduleCount" class="small">Loading series…</p></div><button id="refreshSchedule" type="button" class="secondary">Refresh schedule</button></div>
+<div class="filters"><label>Team<select id="teamFilter"><option value="all">All teams</option></select></label><label>Series<select id="seriesFilter"><option value="all">All series</option><option value="upcoming">Upcoming</option><option value="locked">Locked / other</option></select></label></div>
+<p id="scheduleStatus" role="status" class="small"></p>
+<div id="matchups" class="matches"></div><button id="more" type="button" class="secondary" hidden>Show more series</button>
+</section></div>
+<div id="view-futures" hidden><section class="card" id="futures"><div class="row"><div><h2>2027 Season Futures</h2><p class="small">Long-term predictions using virtual points.</p></div><button id="refreshFutures" type="button" class="secondary">Refresh</button></div>
+<label for="futureMarket">Prediction market</label><select id="futureMarket"><option value="champion">Championship winner</option><option value="best_record">Best regular-season record</option><option value="playoffs">Qualify for playoffs</option><option value="finalist">Reach the championship</option><option value="total_wins">Regular-season total wins</option></select>
+<p id="futuresStatus" class="small" role="status">Loading season futures…</p><div id="futuresOptions"></div></section></div>
+<div id="view-history" hidden><section class="card" id="historyGuest"><h2>My predictions</h2><p>Sign in to view your prediction history.</p><button type="button" id="historySignIn">Sign in</button></section><section id="historyPanel" class="card" hidden><div class="row"><h2>My predictions</h2><button type="button" class="secondary" id="refreshHistory">Refresh</button></div><div id="predictionHistory" aria-live="polite"></div></section></div>
+<div id="view-leaderboard" hidden><section id="leaderboard" class="card"><div class="row"><h2>SWL Pick’em Leaderboard</h2><button id="refreshLeaderboard" type="button" class="secondary">Refresh</button></div><p class="small">Ranked by available points plus points committed to pending predictions, at their original value.</p><p id="leaderStatus" role="status" class="small">Loading leaderboard…</p><div class="leader-scroll"><table class="leader-table"><thead><tr><th>Rank</th><th>Player</th><th class="point-cell">Available</th><th class="point-cell">Pending</th><th class="point-cell">Total</th></tr></thead><tbody id="leaderRows"></tbody></table></div></section></div>
+</div><aside class="sidebar">
+<section class="panel" id="slipPanel"><div class="panel-head"><h3>Prediction Slip</h3><small id="slipCount">0 selections</small></div><div class="panel-body"><div class="empty" id="slipEmpty"><span class="empty-icon" aria-hidden="true">＋</span><b>Your slip is empty</b>Select one series for a single prediction, or combine 2–5 different series for a parlay. Futures are single predictions only.</div><div id="pickDialog" hidden><form id="pickForm"><h3 id="pickTitle">Make a prediction</h3><p id="pickMatch" class="small"></p><div id="slipLegs" class="slip-legs"></div><div class="slip-rate"><span>Combined multiplier</span><strong id="combinedRate">—</strong></div><button type="button" id="addMorePicks" class="secondary slip-more">Add more series</button><label for="stake">Virtual points to use</label><input id="stake" type="number" min="1" step="1" required><p id="available" class="small"></p><div class="return"><span>Potential return<small>Includes points used</small></span><strong id="potential">0</strong></div><p id="pickMessage" role="status" aria-live="polite"></p><div class="actions"><button type="submit" id="confirmPick">Confirm prediction</button><button type="button" id="cancelPick" class="secondary">Cancel</button></div></form></div></div></section>
+<section class="panel" id="accountPanel"><div class="panel-head"><h3>Your account</h3></div><div class="panel-body"><section id="login" class="card">
+<h2>Sign in to your account</h2><p>Use your Google account. Your first sign-in creates your account and awards 1,000 virtual points.</p>
+<div id="googleButton" aria-label="Google sign-in"></div><button id="retry" class="secondary" type="button" hidden>Restart sign-in</button>
+<p class="small">Registration is open to Google accounts. Choose a display name; it appears on the public leaderboard. We store your Google account identifier, display name, points, predictions and temporary login sessions. We do not store your Google password or email address.</p>
+</section><section id="account" class="card" hidden>
+<div class="row"><div><h2 id="welcome">Your account</h2><div class="balance-label">Available virtual points</div><div class="balance" id="balance">—</div></div><button type="button" id="logout" class="secondary">Sign out</button></div>
+<hr class="divider">
+<form id="profile"><label for="name">Leaderboard display name</label><input id="name" required maxlength="32" autocomplete="off" placeholder="Choose a display name"><div class="actions"><button id="save" type="submit">Save name</button><button id="refresh" class="secondary" type="button">Refresh points</button></div></form>
+<p class="small" id="creditNote">Monthly credits: +1,000 points on the first of each month, starting May 1, 2027.</p>
+</section></div></section>
+<section class="panel"><div class="panel-head"><h3>Top Predictors</h3><small>2027 season</small></div><div class="panel-body"><div id="topRanks" class="small">Loading leaderboard…</div><button class="secondary full" type="button" id="fullLeaderboard">View full leaderboard</button></div></section>
+<div class="notice"><strong>Just for fun.</strong> Free virtual points only. No real money, purchases or cash redemption. Monthly credits start May 1, 2027.</div>
+</aside></main><footer class="footer"><div class="wrap"><span>© Sandlot Wiffle Ball League · Est. 2022</span><span>Free virtual points only</span></div></footer>
+<script>
+'use strict';
+const CLIENT_ID='996244461432-vlrc9b4h47env2e3il0gg9vgep8jmtec.apps.googleusercontent.com';
+const API='https://swl-pickem-api.sandlotwiffleball-2022.workers.dev';
+const KEY='swl-pickem-test-session-v1';
+const $=id=>document.getElementById(id);
+let session='',challenge=null,busy=false,challengeTimer=null,currentBalance=0,pickDraft=null,submitting=false;
+try{session=sessionStorage.getItem(KEY)||''}catch{}
+function message(text,kind=''){ $('status').textContent=text;$('status').className='status '+kind; }
+function saveSession(value){session=value;try{if(value)sessionStorage.setItem(KEY,value);else sessionStorage.removeItem(KEY)}catch{}}
+async function api(path,method='GET',data,authenticated=false){
+  const headers={};const options={method,headers,cache:'no-store'};
+  if(data!==undefined){headers['Content-Type']='application/json';options.body=JSON.stringify(data)}
+  if(authenticated&&session)headers.Authorization='Bearer '+session;
+  const response=await fetch(API+path,options);
+  let result;try{result=await response.json()}catch{throw Error('The Pick’em Worker did not return JSON. Check its deployment and address.')}
+  if(!response.ok||!result.ok){const e=new Error(result.error||'Request failed.');e.status=response.status;throw e}
+  return result;
 }
-function decodeJSON(value){return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decodeBase64(value)));}
-let keysCache={keys:[],expires:0};
-let keysPending;
-async function googleKeys(){
-  if(keysCache.expires>now())return keysCache.keys;
-  if(!keysPending)keysPending=(async()=>{
-    const response=await fetch(JWKS_URL,{redirect:'error'});
-    if(!response.ok)throw Error('Google key service unavailable');
-    const data=await response.json();
-    if(!Array.isArray(data.keys)||!data.keys.length)throw Error('Missing Google keys');
-    const seconds=Number((response.headers.get('Cache-Control')||'').match(/max-age=(\d+)/i)?.[1]||300);
-    keysCache={keys:data.keys,expires:now()+Math.min(3600,Math.max(0,seconds))};
-    return keysCache.keys;
-  })();
-  try{return await keysPending;}finally{keysPending=null;}
+function showAccount(a){currentBalance=Number(a.balance);$('historyPanel').hidden=false;loadHistory();loadLeaderboard();clearTimeout(challengeTimer);$('login').hidden=true;$('account').hidden=false;$('welcome').textContent='Welcome, '+a.displayName;$('name').value=a.displayName;$('balance').textContent=Number(a.balance).toLocaleString('en-US');$('creditNote').textContent='Next monthly +1,000 points: '+(a.nextCreditDate||'first of the next month')+' (Central Time).';$('heroBalance').textContent=$('balance').textContent;$('heroCredit').textContent='Next +1,000: '+(a.nextCreditDate||'first of the next month');$('heroAccount').textContent='Manage account →';$('historyGuest').hidden=true;message('Signed in.','success');if(pickDraft)showReturn()}
+function showLogin(){currentBalance=0;pickDraft=null;hideSlip();$('heroBalance').textContent='—';$('heroCredit').textContent='Sign in to receive your starting points.';$('heroAccount').textContent='Sign in with Google →';$('historyGuest').hidden=false;$('historyPanel').hidden=true;$('predictionHistory').replaceChildren(); $('account').hidden=true;$('login').hidden=false;$('googleButton').replaceChildren();$('retry').hidden=true; }
+let googleLoad;
+function loadGoogle(){
+  if(window.google?.accounts?.id)return Promise.resolve();
+  if(!googleLoad)googleLoad=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.onload=()=>resolve();script.onerror=()=>{script.remove();googleLoad=null;reject(Error('Google Sign-In could not load.'))};document.head.append(script)});
+  return googleLoad;
 }
-async function verifyGoogle(credential){
-  if(typeof credential!=='string'||credential.length>12000)reject(401,'Invalid Google credential.');
-  let header,payload,parts,signature;
-  try {
-    parts=credential.split('.');
-    if(parts.length!==3)throw Error('Bad JWT');
-    header=decodeJSON(parts[0]);payload=decodeJSON(parts[1]);signature=decodeBase64(parts[2]);
-    if(!header||!payload||header.alg!=='RS256'||typeof header.kid!=='string')throw Error('Bad algorithm');
-  }catch{reject(401,'Invalid Google credential.');}
-  const t=now();
-  if(!['https://accounts.google.com','accounts.google.com'].includes(payload.iss)
-    ||payload.aud!==CLIENT_ID||(payload.azp!==undefined&&payload.azp!==CLIENT_ID)
-    ||!Number.isSafeInteger(payload.exp)||payload.exp<=t
-    ||!Number.isSafeInteger(payload.iat)||payload.iat>t+60
-    ||(payload.nbf!==undefined&&(!Number.isSafeInteger(payload.nbf)||payload.nbf>t+60))
-    ||typeof payload.sub!=='string'||!payload.sub||payload.sub.length>255
-    ||!tokenShape(payload.nonce))reject(401,'Google credential expired or invalid. Start sign-in again.');
-  const keys=await googleKeys();
-  const jwk=keys.find(k=>k.kid===header.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig'));
-  if(!jwk)reject(401,'Google signing key not recognized. Please retry later.');
-  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
-  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,signature,encoder.encode(parts[0]+'.'+parts[1])))reject(401,'Google credential signature invalid.');
-  return payload;
-}
-async function body(request){
-  if(!/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||''))reject(415,'JSON required.');
-  const length=Number(request.headers.get('content-length')||0);
-  if(length>16000)reject(413,'Request too large.');
-  const reader=request.body?.getReader();
-  if(!reader)reject(400,'Missing request body.');
-  const decoder=new TextDecoder();let bytes=0,raw='';
-  while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>16000){await reader.cancel();reject(413,'Request too large.');}raw+=decoder.decode(value,{stream:true});}
-  raw+=decoder.decode();
-  let data;try{data=JSON.parse(raw);}catch{reject(400,'Invalid JSON.');}
-  if(!data||typeof data!=='object'||Array.isArray(data))reject(400,'Invalid request.');
-  return data;
-}
-async function account(db,id){
-  await grantMonthly(db,id);
-  const row=await db.prepare('SELECT u.id, u.display_name, w.balance FROM users u JOIN wallets w ON w.user_id=u.id WHERE u.id=?').bind(id).first();
-  if(!row)reject(401,'Account not found.');
-  return {id:row.id,displayName:row.display_name,balance:Number(row.balance),nextCreditDate:nextCreditDate()};
-}
-async function authenticate(db,request){
-  const raw=(request.headers.get('authorization')||'').match(/^Bearer ([0-9a-f]{64})$/)?.[1];
-  if(!raw)reject(401,'Please sign in.');
-  const digest=await hash(raw);
-  const s=await db.prepare('SELECT user_id FROM sessions WHERE token_hash=? AND expires_at>?').bind(digest,now()).first();
-  if(!s)reject(401,'Your session has expired. Please sign in again.');
-  return {id:s.user_id,digest};
-}
-function normalizedName(value){
-  if(typeof value!=='string')reject(400,'Enter a display name.');
-  const v=value.trim().normalize('NFC');
-  if([...v].length<2||[...v].length>32||!/^\p{L}[\p{L}\p{M}\p{N} ._'-]*$/u.test(v))reject(400,'Use 2–32 characters, starting with a letter. Letters, numbers, spaces, periods, underscores, apostrophes and hyphens are allowed.');
-  return v;
-}
-async function health(db,env){
-  const expected={users:'table',point_transactions:'table',wallets:'view',monthly_credits:'view',prevent_negative_balance:'trigger',welcome_points:'trigger',no_transaction_edits:'trigger',no_transaction_deletes:'trigger',auth_challenges:'table',sessions:'table',predictions:'table',prediction_debit:'trigger',prediction_final_once:'trigger',prediction_settlement:'trigger',future_predictions:'table',future_official_results:'table',future_debit:'trigger',future_final_once:'trigger',future_settlement:'trigger',parlay_predictions:'table',parlay_debit:'trigger',parlay_final_once:'trigger',parlay_settlement:'trigger'};
-  const {results}=await db.prepare('SELECT name,type FROM sqlite_master').all();
-  const actual=new Map(results.map(r=>[r.name,r.type]));
-  const missing=Object.keys(expected).filter(n=>actual.get(n)!==expected[n]);
-  if(missing.length)return {ok:false,database:'connected',schema:'incomplete',missing,stage:6};
-  return {ok:true,database:'connected',schema:'ready',stage:6,registration:"open",scheduleConfigured:Boolean(env.GAMECENTER),rateLimitConfigured:Boolean(env.AUTH_RATE_LIMITER),monthlyCreditStart:FIRST_CREDIT_MONTH};
-}
-const CENTRAL='America/Chicago';
-const FIRST_CREDIT_MONTH='2027-05';
-const centralFormatter=new Intl.DateTimeFormat('en-US',{timeZone:CENTRAL,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
-function centralParts(date){
-  const p=Object.fromEntries(centralFormatter.formatToParts(date).map(x=>[x.type,x.value]));
-  return {month:p.year+'-'+p.month,day:p.year+'-'+p.month+'-'+p.day,hour:Number(p.hour)};
-}
-function nextMonth(month){
-  const [y,m]=month.split('-').map(Number);
-  return new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);
-}
-function nextCreditDate(asOf=new Date()){
-  const next=nextMonth(centralParts(asOf).month);
-  return (next<FIRST_CREDIT_MONTH?FIRST_CREDIT_MONTH:next)+'-01';
-}
-function creditCutoff(month){
-  const [y,m]=month.split('-').map(Number);
-  const five=new Date(Date.UTC(y,m-1,1,5));
-  const midnight=centralParts(five).day===month+'-01'&&centralParts(five).hour===0?five:new Date(Date.UTC(y,m-1,1,6));
-  return midnight.toISOString().slice(0,19).replace('T',' ');
-}
-async function grantMonthly(db,userId=null,asOf=new Date()){
-  const current=centralParts(asOf).month;
-  if(current<FIRST_CREDIT_MONTH)return;
-  const pending=[];
-  // Catch up every missed month, but only if the account existed at that month's
-  // midnight CT. Unique (user_id, kind, reference) makes repeated grants safe.
-  for(let month=FIRST_CREDIT_MONTH;month<=current;month=nextMonth(month)){
-    const cutoff=creditCutoff(month);
-    const query="INSERT INTO point_transactions(user_id,kind,amount,reference) SELECT id,'monthly',1000,? FROM users WHERE datetime(created_at)<datetime(?)"+(userId?" AND id=?":"")+" ON CONFLICT(user_id,kind,reference) DO NOTHING";
-    pending.push(userId?db.prepare(query).bind(month,cutoff,userId):db.prepare(query).bind(month,cutoff));
-  }
-  for(let i=0;i<pending.length;i+=24)await db.batch(pending.slice(i,i+24));
-}
-const SCHEDULE_URL='https://swl-gamecenter-api.sandlotwiffleball-2022.workers.dev/api/schedule?season=2027';
-let scheduleCache=null,schedulePending=null;
-function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;}
-function normalizeSchedule(data,asOf=new Date()){
-  if(!data||data.ok!==true||String(data.season)!=='2027'||!Array.isArray(data.games)||!Array.isArray(data.series)||!Array.isArray(data.teams))throw Error('Invalid GameCenter schedule response');
-  if(data.games.length!==data.gameCount||data.series.length!==data.seriesCount)throw Error('Incomplete GameCenter schedule response');
-  const today=centralParts(asOf).day;
-  const teamMap=new Map();
-  for(const team of data.teams){
-    if(typeof team.id!=='string'||!team.id||typeof team.name!=='string'||!team.name||teamMap.has(team.id))throw Error('Invalid schedule team');
-    teamMap.set(team.id,team.name);
-  }
-  const gameMap=new Map();
-  for(const game of data.games){
-    if(typeof game.scheduledGameId!=='string'||!game.scheduledGameId||gameMap.has(game.scheduledGameId)||!validDate(game.date)||typeof game.status!=='string'||typeof game.predictionsLocked!=='boolean'||!Number.isInteger(game.gameNumber)||!teamMap.has(game.homeTeamId)||!teamMap.has(game.awayTeamId)||game.homeTeamId===game.awayTeamId)throw Error('Invalid schedule game');
-    gameMap.set(game.scheduledGameId,game);
-  }
-  const seen=new Set(),seenGames=new Set();
-  const series=data.series.map(s=>{
-    if(typeof s.seriesId!=='string'||!s.seriesId||seen.has(s.seriesId)||!Array.isArray(s.teamIds)||s.teamIds.length!==2||s.teamIds[0]===s.teamIds[1]||s.teamIds.some(id=>!teamMap.has(id))||!Array.isArray(s.scheduledGameIds)||!s.scheduledGameIds.length||s.gameCount!==s.scheduledGameIds.length||typeof s.status!=='string'||typeof s.predictionsLocked!=='boolean'||!validDate(s.startDate)||!validDate(s.endDate))throw Error('Invalid GameCenter series');
-    seen.add(s.seriesId);
-    const games=s.scheduledGameIds.map(id=>{
-      const g=gameMap.get(id);
-      if(!g||seenGames.has(id)||g.seriesId!==s.seriesId||g.gameType!==s.gameType||!s.teamIds.includes(g.homeTeamId)||!s.teamIds.includes(g.awayTeamId))throw Error('Invalid GameCenter series game');
-      seenGames.add(id);
-      return {id:g.scheduledGameId,number:g.gameNumber,date:g.date,status:g.status,homeTeamId:g.homeTeamId,awayTeamId:g.awayTeamId,homeScore:g.homeScore??null,awayScore:g.awayScore??null,linkVerified:g.linkVerified===true,locked:g.predictionsLocked||g.status!=='Scheduled'||today>=g.date};
-    }).sort((a,b)=>a.number-b.number);
-    if(games.some((g,i)=>g.number!==i+1||(i>0&&g.date<games[i-1].date))||games[0].date!==s.startDate||games.at(-1).date!==s.endDate||(s.gameType==='Regular Season'&&games.length!==3))throw Error('Invalid schedule series order');
-    const locked=s.predictionsLocked||s.status!=='Scheduled'||games.some(g=>g.locked);
-    return {id:s.seriesId,teamIds:s.teamIds,teamNames:s.teamIds.map(id=>teamMap.get(id)),startDate:s.startDate,endDate:s.endDate,status:s.status,gameType:s.gameType,gameCount:games.length,locked,games};
-  }).sort((a,b)=>a.startDate.localeCompare(b.startDate)||a.id.localeCompare(b.id));
-  if(seenGames.size!==gameMap.size)throw Error('Unassigned schedule game');
-  return {ok:true,season:2027,timeZone:CENTRAL,asOfDate:today,gameCount:data.games.length,seriesCount:series.length,teams:[...teamMap].map(([id,name])=>({id,name})),series,submissionsEnabled:false};
-}
-async function liveSchedule(env,force=false){
-  if(!env.GAMECENTER)reject(503,'GAMECENTER service binding missing.');
-  if(force||!scheduleCache||scheduleCache.expires<=Date.now()){
-    if(!schedulePending)schedulePending=(async()=>{
-      try{
-        const response=await env.GAMECENTER.fetch(new Request(SCHEDULE_URL));
-        if(!response.ok)throw Error('GameCenter HTTP '+response.status);
-        const data=await response.json();
-        normalizeSchedule(data);
-        scheduleCache={data,expires:Date.now()+45000};
-      }catch(error){console.error('Pickem schedule:',error.message);reject(503,'GameCenter schedule temporarily unavailable. Please refresh.');}
-    })();
-    try{await schedulePending;}finally{schedulePending=null;}
-  }
-  // Recompute locks even when the cached data crosses midnight.
-  return addMarkets(normalizeSchedule(scheduleCache.data));
-}
-
-// Preseason 2026 regular-season standings, with a five-win/five-loss neutral prior.
-const PRIOR_2026={pitchers:[12,15],biscuits:[11,15],sluggers:[9,15],'curve-ballers':[6,15],hammerheads:[5,15],'brew-crew':[2,15]};
-const MAX_STAKE=1000000000;
-function validFinal(g){
-  return g.status==='Final'&&g.linkVerified&&Number.isSafeInteger(g.homeScore)&&g.homeScore>=0&&Number.isSafeInteger(g.awayScore)&&g.awayScore>=0&&g.homeScore!==g.awayScore;
-}
-function midnightUTC(date){
-  for(const h of [5,6]){
-    const d=new Date(date+'T0'+h+':00:00Z');
-    if(centralParts(d).day===date&&centralParts(d).hour===0)return Math.floor(d.getTime()/1000);
-  }
-  throw Error('Invalid Central date');
-}
-function addMarkets(schedule){
-  const totals=new Map(schedule.teams.map(t=>{const p=PRIOR_2026[t.id];return [t.id,{wins:p?.[0]??0,played:p?.[1]??0}]}));
-  for(const s of schedule.series){
-    if(s.gameType!=='Regular Season')continue;
-    for(const g of s.games){
-      if(!validFinal(g)||g.date>schedule.asOfDate)continue;
-      totals.get(g.homeTeamId).played++;
-      totals.get(g.awayTeamId).played++;
-      totals.get(g.homeScore>g.awayScore?g.homeTeamId:g.awayTeamId).wins++;
-    }
-  }
-  const strength=id=>{const t=totals.get(id);return (t.wins+5)/(t.played+10)};
-  for(const t of schedule.teams)t.strength=Math.round(strength(t.id)*100);
-  for(const s of schedule.series){
-    s.markets=[];
-    if(s.gameType!=='Regular Season'||s.gameCount!==3)continue;
-    const [a,b]=s.teamIds,sa=strength(a),sb=strength(b);
-    const p=Math.max(.2,Math.min(.8,sa/(sa+sb)));
-    for(const [teamId,q] of [[a,p],[b,1-p]]){
-      const sweep=q**3,split=3*q*q*(1-q);
-      for(const [market,exactWins,probability] of [['winner',0,sweep+split],['exact',2,split],['exact',3,sweep]]){
-        s.markets.push({market,teamId,exactWins,probability,rateX100:Math.floor(100/probability+1e-8)});
-      }
-    }
-    s.quoteKey=JSON.stringify([s.id,s.teamIds,s.games.map(g=>[g.id,g.date]),s.markets.map(m=>m.rateX100)]);
-    if(s.locked)s.markets=[];
-  }
-  schedule.submissionsEnabled=true;
-  return schedule;
-}
-function predictionDTO(r){
-  return {id:r.id,seriesId:r.series_id,matchup:r.name_a+' vs '+r.name_b,selection:r.selection_team===r.team_a?r.name_a:r.name_b,market:r.market,exactWins:r.exact_wins,stake:r.stake,rateX100:r.rate_x100,potentialReturn:r.potential_return,status:r.status,result:r.result,createdAt:r.created_at};
-}
-async function history(db,id){
-  const {results}=await db.prepare('SELECT * FROM predictions WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 100').bind(id).all();
-  const {results:futures}=await db.prepare('SELECT * FROM future_predictions WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 100').bind(id).all();
-  const {results:parlays}=await db.prepare('SELECT * FROM parlay_predictions WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 100').bind(id).all();
-  return [...results.map(predictionDTO),...futures.map(futureDTO),...parlays.map(parlayDTO)].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||b.id.localeCompare(a.id)).slice(0,100);
-}
-function validatePick(d){
-  if(!d||typeof d.requestId!=='string'||!/^[-a-f0-9]{36}$/i.test(d.requestId)||typeof d.seriesId!=='string'||typeof d.teamId!=='string'||typeof d.quoteKey!=='string'||d.quoteKey.length>3000||!['winner','exact'].includes(d.market)||!(d.market==='winner'?d.exactWins===0:[2,3].includes(d.exactWins))||!Number.isSafeInteger(d.stake)||d.stake<1||d.stake>MAX_STAKE||!Number.isInteger(d.rateX100))reject(400,'Invalid prediction.');
-}
-function samePick(r,d){
-  return r.series_id===d.seriesId&&r.market===d.market&&r.selection_team===d.teamId&&r.exact_wins===d.exactWins&&r.stake===d.stake&&r.rate_x100===d.rateX100&&r.quote_key===d.quoteKey;
-}
-async function submitPick(db,env,id,d){
-  validatePick(d);
-  const existing=()=>db.prepare('SELECT * FROM predictions WHERE user_id=? AND request_id=?').bind(id,d.requestId).first();
-  const reply=async r=>{if(!samePick(r,d))reject(409,'Request already used for a different prediction.');return {ok:true,prediction:predictionDTO(r),account:await account(db,id)}};
-  let old=await existing();if(old)return reply(old);
-  await grantMonthly(db,id);
-  const live=await liveSchedule(env,true),s=live.series.find(x=>x.id===d.seriesId);
-  if(!s||s.locked||s.gameType!=='Regular Season'||s.gameCount!==3)reject(409,'This series is closed or unavailable.');
-  const m=s.markets.find(x=>x.market===d.market&&x.teamId===d.teamId&&x.exactWins===d.exactWins);
-  if(!m||s.quoteKey!==d.quoteKey||m.rateX100!==d.rateX100)reject(409,'Multipliers or schedule changed. Refresh and select again.');
-  const deadline=midnightUTC(s.startDate);
+async function startLogin(){
+  if(busy)return;
+  busy=true;clearTimeout(challengeTimer);challenge=null;showLogin();message('Preparing Google Sign-In…');
   try{
-    await db.prepare('INSERT INTO predictions(id,user_id,request_id,series_id,team_a,team_b,name_a,name_b,game_ids,quote_key,market,selection_team,exact_wins,stake,rate_x100,potential_return,deadline_utc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(crypto.randomUUID(),id,d.requestId,s.id,...s.teamIds,...s.teamNames,JSON.stringify(s.games.map(g=>g.id)),s.quoteKey,d.market,d.teamId,d.exactWins,d.stake,m.rateX100,Math.floor(d.stake*m.rateX100/100),deadline).run();
-  }catch(e){
-    old=await existing();if(old)return reply(old);
-    if(String(e.message).includes('Insufficient points'))reject(409,'Insufficient points.');
-    if(String(e.message).includes('Prediction locked'))reject(409,'This series is locked.');
-    throw e;
+    await loadGoogle();
+    challenge=await api('/api/auth/challenge','POST',{});
+    google.accounts.id.initialize({client_id:CLIENT_ID,nonce:challenge.nonce,callback:googleCredential,auto_select:false});
+    google.accounts.id.renderButton($('googleButton'),{theme:'outline',size:'large',text:'signin_with',shape:'rectangular'});
+    message('');challengeTimer=setTimeout(()=>{if(!session&&!busy){challenge=null;$('googleButton').replaceChildren();$('retry').hidden=false;message('Sign-in expired. Restart sign-in.','error')}},570000);
+  }catch(error){message(error.message,'error');$('retry').hidden=false}
+  finally{busy=false}
+}
+async function googleCredential(response){
+  if(busy||!challenge)return;
+  busy=true;clearTimeout(challengeTimer);$('googleButton').replaceChildren();message('Verifying your Google account…');
+  const verifier=challenge.verifier;challenge=null;
+  try{
+    const result=await api('/api/auth/google','POST',{credential:response.credential,verifier});
+    saveSession(result.sessionToken);showAccount(result.account);
+  }catch(error){message(error.message,'error');$('retry').hidden=false}
+  finally{busy=false}
+}
+$('retry').addEventListener('click',startLogin);
+async function refreshAccount(){
+  if(submitting)return;
+  try{const result=await api('/api/me','GET',undefined,true);showAccount(result.account)}
+  catch(error){if(error.status===401){saveSession('');await startLogin()}else{message(error.message,'error')}}
+}
+$('refresh').addEventListener('click',refreshAccount);
+$('profile').addEventListener('submit',async e=>{
+  e.preventDefault();if(submitting)return;$('save').disabled=true;
+  try{const result=await api('/api/profile','POST',{displayName:$('name').value},true);showAccount(result.account);message('Display name saved.','success')}
+  catch(error){if(error.status===401){saveSession('');await startLogin()}else message(error.message,'error')}
+  finally{$('save').disabled=false}
+});
+$('logout').addEventListener('click',async()=>{
+  if(submitting)return;if(pickDraft?.attempted&&!confirm('A prediction submission may be pending. Sign out anyway?'))return;
+  $('logout').disabled=true;
+  try{await api('/api/logout','POST',{},true);saveSession('');window.google?.accounts?.id?.disableAutoSelect();await startLogin()}
+  catch(error){if(error.status===401){saveSession('');await startLogin()}else message('Sign-out failed. Please retry.','error')}
+  finally{$('logout').disabled=false}
+});
+(async()=>{
+  if(!['https://sandlotwiffleballleague.com','https://www.sandlotwiffleballleague.com'].includes(location.origin)){message('Upload this file to the SWL website to test Google Sign-In.','error');return}
+  if(session){
+    try{const result=await api('/api/me','GET',undefined,true);showAccount(result.account);return}
+    catch(error){if(error.status===401)saveSession('');else{message('Account check failed. Refresh this page to retry.','error');return}}
   }
-  return reply(await existing());
+  await startLogin();
+})();
+const LOGOS={biscuits:'biscuits-logo.png',sluggers:'sluggers-logo-web.png',pitchers:'ice-cold-pitchers-logo.png','brew-crew':'brew-crew-logo.png','curve-ballers':'curveballers-logo.png',hammerheads:'hammerheads-logo.png',flamingos:'flamingos-logo.png',vipes:'vipers-logo.png',peacocks:'peacocks-logo.png','sea-robbers':'searobbers-logo.png'};
+let live=null,visible=8;
+const dateLabel=date=>new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+function element(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
+function club(id,name){
+  const node=element('div','club');
+  const tile=element('div','crest');tile.dataset.team=id;
+  const fallback=element('span','crest-fallback',name.split(/\s+/).map(x=>x[0]).join('').slice(0,3));
+  tile.append(fallback);
+  if(LOGOS[id]){
+    const img=element('img');img.alt='';img.src=LOGOS[id];img.loading='lazy';
+    img.onload=()=>{fallback.hidden=true};img.onerror=()=>{img.remove();fallback.hidden=false};tile.append(img);
+  }
+  node.append(tile,element('strong','team-name',name));return node;
 }
-function outcome(r,s,today){
-  if(!s)return null; // Missing schedule is not proof of cancellation.
-  if(s.teamIds.length!==2||!s.teamIds.includes(r.team_a)||!s.teamIds.includes(r.team_b)||s.gameType!=='Regular Season'||JSON.stringify(s.games.map(g=>g.id))!==r.game_ids)return ['void','Series participants or game IDs changed.'];
-  if(s.games.some(g=>g.status==='Cancelled'||g.status==='Canceled'))return ['void','A scheduled game was canceled.'];
-  if(s.games.some(g=>g.status!=='Final'||!g.linkVerified||g.date>today))return null;
-  if(s.games.some(g=>!validFinal(g)))return ['void','No decisive result for all three games.'];
-  const wins=s.games.filter(g=>(g.homeScore>g.awayScore?g.homeTeamId:g.awayTeamId)===r.selection_team).length;
-  const won=r.market==='winner'?wins>=2:wins===r.exact_wins;
-  return [won?'won':'lost',wins+'–'+(3-wins)+' for '+(r.selection_team===r.team_a?r.name_a:r.name_b)];
+function lockLabel(s){
+  if(s.status!=='Scheduled')return s.status;
+  if(s.locked)return 'Locked';
+  return 'Scheduled';
 }
-async function settlePending(db,env){
-  const {results}=await db.prepare("SELECT DISTINCT series_id FROM predictions WHERE status='pending'").all();
-  if(!results.length)return;
-  const live=await liveSchedule(env,true);
-  for(const {series_id} of results){
-    const s=live.series.find(x=>x.id===series_id);
-    if(!s)continue;
-    // Each settlement is atomic with its ledger credit; repeat runs are harmless.
-    const {results:rows}=await db.prepare("SELECT * FROM predictions WHERE status='pending' AND series_id=? LIMIT 500").bind(series_id).all();
-    for(const r of rows){
-      const o=outcome(r,s,live.asOfDate);if(!o)continue;
-      await db.prepare("UPDATE predictions SET status=?,result=?,settled_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(...o,r.id).run();
+function card(s,featured=false){
+  const item=element('article','match'+(featured?' featured':''));
+  const head=element('div','match-head');
+  head.append(element('span','match-date',dateLabel(s.startDate)+(s.endDate!==s.startDate?' – '+dateLabel(s.endDate):'')+' · '+s.gameCount+' games'),element('span','match-state '+(s.locked?'closed':''),lockLabel(s)));
+  const duel=element('div','duel');duel.append(club(s.teamIds[0],s.teamNames[0]),element('span','versus','VS'),club(s.teamIds[1],s.teamNames[1]));
+  const note=element('p','match-note',s.locked?'Predictions locked for this series.':'Series lock: midnight CT on '+dateLabel(s.startDate)+'.');
+  const detail=element('details','game-details');detail.append(element('summary','','Show individual games'));
+  for(const g of s.games){
+    const row=element('div','game-line');
+    const labels=g.linkVerified&&['Live','Final'].includes(g.status)&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)?(live.teams.find(t=>t.id===g.homeTeamId)?.name||g.homeTeamId)+' '+g.homeScore+' – '+g.awayScore+' '+(live.teams.find(t=>t.id===g.awayTeamId)?.name||g.awayTeamId):g.status==='Scheduled'?(g.locked?'Locked':'Scheduled'):g.status;
+    row.append(element('span','','Game '+g.number+' · '+dateLabel(g.date)),element('strong','',labels));detail.append(row);
+  }
+  item.append(head,duel,note,marketButtons(s),detail);return item;
+}
+function renderSchedule(){
+  const list=$('matchups');list.replaceChildren();
+  if(!live)return;
+  const team=$('teamFilter').value,mode=$('seriesFilter').value;
+  const filtered=live.series.filter(s=>(team==='all'||s.teamIds.includes(team))&&(mode==='all'||(mode==='upcoming'?s.status==='Scheduled'&&!s.locked:s.locked)));
+  $('scheduleCount').textContent=filtered.length+' series · '+live.gameCount+' total scheduled games';
+  const featured=filtered.find(s=>s.status==='Scheduled'&&!s.locked);
+  for(const s of filtered.slice(0,visible))list.append(card(s,s===featured));syncSelection();
+  if(!filtered.length)list.append(element('p','small','No series match this filter.'));
+  $('more').hidden=filtered.length<=visible;
+}
+async function loadSchedule(){
+  if($('refreshSchedule').disabled)return;
+  $('refreshSchedule').disabled=true;$('scheduleStatus').textContent='Loading the official SWL schedule…';
+  try{
+    const data=await api('/api/schedule');
+    if(!Array.isArray(data.series)||!Array.isArray(data.teams))throw Error('Schedule response is invalid.');
+    live=data;
+    const previous=$('teamFilter').value;
+    $('teamFilter').replaceChildren(new Option('All teams','all'));
+    for(const team of [...data.teams].sort((a,b)=>a.name.localeCompare(b.name)))$('teamFilter').add(new Option(team.name,team.id));
+    if([...$('teamFilter').options].some(x=>x.value===previous))$('teamFilter').value=previous;
+    $('scheduleStatus').textContent='Official GameCenter schedule · dates in Central Time. Select a series winner or exact result. Combine 2–5 different series for a parlay using free virtual points. Multipliers may change before submission.';
+    renderSchedule();
+  }catch(error){live=null;$('matchups').replaceChildren();$('scheduleCount').textContent='Schedule unavailable';$('more').hidden=true;$('scheduleStatus').textContent=error.message;}
+  finally{$('refreshSchedule').disabled=false;}
+}
+$('teamFilter').addEventListener('change',()=>{visible=8;renderSchedule()});
+$('seriesFilter').addEventListener('change',()=>{visible=8;renderSchedule()});
+$('more').addEventListener('click',()=>{visible+=8;renderSchedule()});
+$('refreshSchedule').addEventListener('click',loadSchedule);
+function marketButtons(s){
+  const box=element('div','markets');
+  const group=(parent,items)=>{
+    const grid=element('div','market-grid');
+    for(const m of items){
+      const name=s.teamNames[s.teamIds.indexOf(m.teamId)];
+      const b=element('button','market-btn');b.type='button';
+      b.append(element('span','',name+(m.market==='exact'?' '+m.exactWins+'–'+(3-m.exactWins):'')),element('strong','',(m.rateX100/100).toFixed(2)+'×'));
+      b.dataset.pickKey=seriesKey(s,m);b.addEventListener('click',()=>openPick(s,m));grid.append(b);
     }
-  }
-}
-
-const FUTURE_TEAMS=['pitchers','biscuits','sluggers','curve-ballers','hammerheads','brew-crew','flamingos','vipes','peacocks','sea-robbers'];
-const FUTURE_LABELS={champion:'Championship winner',best_record:'Best regular-season record',playoffs:'Qualify for playoffs',finalist:'Reach the championship',total_wins:'Regular-season total wins'};
-function futureSeason(live){
-  const games=live.series.filter(s=>s.gameType==='Regular Season').flatMap(s=>s.games);
-  const teamSet=new Set(live.teams.map(t=>t.id));
-  const stats=new Map(FUTURE_TEAMS.map(id=>[id,{wins:0,played:0,remaining:[],count:0}]));
-  const pairs=new Map();
-  let valid=games.length===135&&FUTURE_TEAMS.every(t=>teamSet.has(t));
-  for(const g of games){
-    const a=stats.get(g.homeTeamId),b=stats.get(g.awayTeamId);
-    if(!a||!b){valid=false;continue}
-    const k=[g.homeTeamId,g.awayTeamId].sort().join('|');pairs.set(k,(pairs.get(k)||0)+1);
-    a.count++;b.count++;
-    if(validFinal(g)&&g.date<=live.asOfDate){a.played++;b.played++;(g.homeScore>g.awayScore?a:b).wins++}
-    else{a.remaining.push(g.awayTeamId);b.remaining.push(g.homeTeamId)}
-  }
-  valid=valid&&pairs.size===45&&[...pairs.values()].every(n=>n===3)&&[...stats.values()].every(t=>t.count===27);
-  const end=games.map(g=>g.date).sort().at(-1);
-  return {valid,stats,end,complete:valid&&[...stats.values()].every(t=>t.played===27),startedPostseason:live.series.some(s=>s.gameType!=='Regular Season'&&s.games.some(g=>g.status==='Live'||g.status==='Final'||g.date<=live.asOfDate))};
-}
-const preStrength=id=>{const p=PRIOR_2026[id];return ((p?.[0]??0)+5)/((p?.[1]??0)+10)};
-const winP=(a,b)=>Math.max(.2,Math.min(.8,a/(a+b)));
-const rateFor=p=>Math.max(101,Math.min(10000,Math.floor(100/Math.max(.01,p)+1e-8)));
-function distribution(wins,opponents,strength,id){
-  let prob=[1];
-  for(const opp of opponents){const p=winP(strength(id),strength(opp)),next=Array(prob.length+1).fill(0);for(let i=0;i<prob.length;i++){next[i]+=prob[i]*(1-p);next[i+1]+=prob[i]*p}prob=next}
-  return {over:line=>prob.reduce((sum,p,i)=>sum+(wins+i>line?p:0),0),expected:wins+prob.reduce((sum,p,i)=>sum+p*i,0)};
-}
-function futuresBoard(live,official={}){
-  const data=futureSeason(live);
-  if(!data.valid)return {open:false,reason:'Futures require a complete ten-team, 135-game regular-season schedule.',markets:[]};
-  // Close all futures no later than the original last regular-season day, or an earlier last scheduled day.
-  // A postponement cannot extend the deadline beyond the original date. Postseason closes all markets.
-  const deadline=[data.end,'2027-08-08'].sort()[0];
-  const open=live.asOfDate<deadline&&!data.startedPostseason&&!data.complete;
-  const strength=id=>{const t=data.stats.get(id),prior=PRIOR_2026[id];return ((prior?.[0]??0)+5+t.wins)/((prior?.[1]??0)+10+t.played)};
-  const dist=new Map(FUTURE_TEAMS.map(id=>{const t=data.stats.get(id);return [id,distribution(t.wins,t.remaining,strength,id)]}));
-  const expected=id=>dist.get(id).expected;
-  const weight=id=>Math.exp((expected(id)-13.5)/3.5);
-  const weights=FUTURE_TEAMS.map(weight),sum=weights.reduce((a,b)=>a+b,0);
-  // Championship & best record are normalized heuristic weights. Qualification and finalist
-  // probabilities are approximate, bounded to (0,1), not a full bracket simulation.
-  const championWeights=FUTURE_TEAMS.map(id=>weight(id)*Math.pow(strength(id)/.5,2));
-  const championSum=championWeights.reduce((a,b)=>a+b,0);
-  const names=new Map(live.teams.map(t=>[t.id,t.name]));
-  const markets=Object.keys(FUTURE_LABELS).map(market=>({market,label:FUTURE_LABELS[market],options:[]}));
-  function add(market,id,selection,lineX2,p){
-    if(!open||official[market]||p<=.000001||p>=.999999)return;
-    const rateX100=rateFor(p);
-    const option={market,teamId:id,teamName:names.get(id),selection,lineX2,rateX100,deadline};
-    option.quoteKey=JSON.stringify([2027,market,id,selection,lineX2,rateX100,deadline]);
-    markets.find(x=>x.market===market).options.push(option);
-  }
-  FUTURE_TEAMS.forEach((id,i)=>{
-    add('champion',id,'yes',0,championWeights[i]/championSum);
-    add('best_record',id,'yes',0,weights[i]/sum);
-    add('playoffs',id,'yes',0,Math.min(.97,Math.max(.03,1/(1+Math.exp(-(expected(id)-12.5)/2.5)))));
-    add('finalist',id,'yes',0,Math.min(.95,2*championWeights[i]/championSum));
-    // Preseason line is fixed to the nearest half-integer below the projected total.
-    const initial=FUTURE_TEAMS.filter(t=>t!==id).reduce((v,t)=>v+3*winP(preStrength(id),preStrength(t)),0);
-    const lineX2=Math.min(53,Math.max(1,2*Math.floor(initial)+1));
-    const p=dist.get(id).over(lineX2/2);
-    add('total_wins',id,'over',lineX2,p);add('total_wins',id,'under',lineX2,1-p);
-  });
-  return {open,deadline,reason:open?'':'Futures are closed for the season.',markets};
-}
-async function officialFutures(db){
-  const {results}=await db.prepare('SELECT market,team_ids FROM future_official_results WHERE season=2027').all();
-  const out={};
-  for(const r of results){
-    try{const ids=JSON.parse(r.team_ids);const count={champion:1,best_record:1,playoffs:6,finalist:2}[r.market];
-      if(Array.isArray(ids)&&ids.length===count&&new Set(ids).size===count&&ids.every(id=>FUTURE_TEAMS.includes(id)))out[r.market]=ids;
-    }catch{}
-  }
-  return out;
-}
-function futureDTO(r){
-  return {id:r.id,type:'future',selection:r.team_name+(r.market==='total_wins'?' · '+r.selection+' '+(r.line_x2/2)+' wins':''),matchup:FUTURE_LABELS[r.market],market:r.market,stake:r.stake,rateX100:r.rate_x100,potentialReturn:r.potential_return,status:r.status,result:r.result,createdAt:r.created_at};
-}
-async function submitFuture(db,env,id,d){
-  if(!d||typeof d.requestId!=='string'||!/^[-a-f0-9]{36}$/i.test(d.requestId)||!Object.hasOwn(FUTURE_LABELS,d.market)||!FUTURE_TEAMS.includes(d.teamId)||!['yes','over','under'].includes(d.selection)||!Number.isInteger(d.lineX2)||!Number.isInteger(d.rateX100)||typeof d.quoteKey!=='string'||d.quoteKey.length>500||!Number.isSafeInteger(d.stake)||d.stake<1||d.stake>MAX_STAKE)reject(400,'Invalid futures prediction.');
-  const existing=()=>db.prepare('SELECT * FROM future_predictions WHERE user_id=? AND request_id=?').bind(id,d.requestId).first();
-  const reply=async r=>{if(r.market!==d.market||r.team_id!==d.teamId||r.selection!==d.selection||r.line_x2!==d.lineX2||r.rate_x100!==d.rateX100||r.quote_key!==d.quoteKey||r.stake!==d.stake)reject(409,'Request already used for a different prediction.');return {ok:true,prediction:futureDTO(r),account:await account(db,id)}};
-  let old=await existing();if(old)return reply(old);
-  await grantMonthly(db,id);
-  const live=await liveSchedule(env,true),board=futuresBoard(live,await officialFutures(db));
-  const option=board.markets.find(m=>m.market===d.market)?.options.find(o=>o.teamId===d.teamId&&o.selection===d.selection&&o.lineX2===d.lineX2);
-  if(!board.open||!option||option.quoteKey!==d.quoteKey||option.rateX100!==d.rateX100)reject(409,'Futures are closed or the multiplier changed. Refresh and select again.');
-  try{await db.prepare('INSERT INTO future_predictions(id,user_id,request_id,season,market,team_id,team_name,selection,line_x2,quote_key,stake,rate_x100,potential_return,deadline_utc) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind('future-'+crypto.randomUUID(),id,d.requestId,2027,d.market,d.teamId,option.teamName,d.selection,d.lineX2,d.quoteKey,d.stake,option.rateX100,Math.floor(d.stake*option.rateX100/100),midnightUTC(option.deadline)).run()}
-  catch(e){old=await existing();if(old)return reply(old);
-    if(String(e.message).includes('Insufficient points'))reject(409,'Insufficient points.');
-    if(String(e.message).includes('Prediction locked'))reject(409,'Futures are locked.');
-    throw e;
-  }
-  return reply(await existing());
-}
-function futureResults(live,official={}){
-  const season=futureSeason(live),out={};
-  if(season.complete){
-    const sorted=[...season.stats.entries()].sort((a,b)=>b[1].wins-a[1].wins);
-    if(sorted[0][1].wins>sorted[1][1].wins)out.best_record=[sorted[0][0]];
-    if(sorted[5][1].wins>sorted[6][1].wins)out.playoffs=sorted.slice(0,6).map(([id])=>id);
-    // Official tie resolution is accepted only for teams tied at the relevant boundary.
-    const high=sorted[0][1].wins,cut=sorted[5][1].wins;
-    if(official.best_record?.every(id=>season.stats.get(id).wins===high))out.best_record=official.best_record;
-    if(official.playoffs&&official.playoffs.every(id=>season.stats.get(id).wins>=cut)&&sorted.filter(([,t])=>t.wins>cut).every(([id])=>official.playoffs.includes(id)))out.playoffs=official.playoffs;
-  }
-  const finals=live.series.filter(s=>s.gameType==='Championship');
-  if(finals.length===1){
-    const s=finals[0],wins=new Map(s.teamIds.map(id=>[id,0]));
-    const actual=s.games.filter(g=>validFinal(g)&&g.date<=live.asOfDate);
-    if(actual.length&&s.teamIds.every(id=>FUTURE_TEAMS.includes(id))){out.finalist=s.teamIds;
-      for(const g of actual){const id=g.homeScore>g.awayScore?g.homeTeamId:g.awayTeamId;wins.set(id,wins.get(id)+1)}
-      const winners=s.teamIds.filter(id=>wins.get(id)>=3);
-      if(winners.length===1)out.champion=winners;
-    }
-  }
-  // Admin confirmation is fallback for a format or data change. Never override a verified winner.
-  if(season.complete&&official.finalist&&!out.finalist)out.finalist=official.finalist;
-  if(season.complete&&official.champion&&!out.champion&&out.finalist?.includes(official.champion[0]))out.champion=official.champion;
-  return {out,season};
-}
-function futureOutcome(r,results){
-  const {out,season}=results;
-  if(r.market==='total_wins'){
-    if(!season.complete)return null;
-    const w=season.stats.get(r.team_id)?.wins;if(w===undefined)return null;
-    return [(r.selection==='over'?w*2>r.line_x2:w*2<r.line_x2)?'won':'lost',w+' regular-season wins'];
-  }
-  const ids=out[r.market];if(!ids)return null;
-  return [ids.includes(r.team_id)?'won':'lost',FUTURE_LABELS[r.market]+' confirmed'];
-}
-async function settleFutures(db,env){
-  const first=await db.prepare("SELECT id FROM future_predictions WHERE status='pending' LIMIT 1").first();
-  if(!first)return;
-  const live=await liveSchedule(env),results=futureResults(live,await officialFutures(db));
-  const active=Object.keys(results.out);if(results.season.complete)active.push('total_wins');
-  if(!active.length)return;
-  const {results:rows}=await db.prepare("SELECT * FROM future_predictions WHERE status='pending' AND market IN ("+active.map(()=>'?').join(',')+") ORDER BY created_at,id LIMIT 50").bind(...active).all();
-  const updates=[];
-  for(const r of rows){const o=futureOutcome(r,results);if(o)updates.push(db.prepare("UPDATE future_predictions SET status=?,result=?,settled_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(...o,r.id))}
-  if(updates.length)await db.batch(updates);
-}
-// Stage 6: independent regular-season series parlays, free virtual points only.
-const PARLAY_MAX_LEGS=5;
-const PARLAY_MAX_RATE=1000000;
-function parlayRate(legs){
-  if(!legs.length)return 100;
-  const product=legs.reduce((n,l)=>n*BigInt(l.rateX100),1n);
-  const value=product/(100n**BigInt(legs.length-1));
-  return Number(value);
-}
-function parlayInput(l){
-  return {seriesId:l.seriesId,market:l.market,teamId:l.teamId,exactWins:l.exactWins,rateX100:l.rateX100,quoteKey:l.quoteKey};
-}
-function normalizeParlay(d){
-  if(!d||typeof d.requestId!=='string'||!/^[-a-f0-9]{36}$/i.test(d.requestId)||!Number.isSafeInteger(d.stake)||d.stake<1||d.stake>MAX_STAKE||!Array.isArray(d.legs)||d.legs.length<2||d.legs.length>PARLAY_MAX_LEGS)reject(400,'Select two to five different series and enter a valid points amount.');
-  const legs=d.legs.map(l=>{
-    if(!l||typeof l!=='object'||Array.isArray(l))reject(400,'Invalid parlay selection.');
-    validatePick({...l,requestId:d.requestId,stake:d.stake});
-    if(l.seriesId.length>120||l.teamId.length>120||l.rateX100<100||l.rateX100>12500)reject(400,'Invalid parlay selection.');
-    return parlayInput(l);
-  }).sort((a,b)=>a.seriesId<b.seriesId?-1:a.seriesId>b.seriesId?1:0);
-  if(new Set(legs.map(l=>l.seriesId)).size!==legs.length)reject(400,'Choose only one selection per series.');
-  return legs;
-}
-function parlayDTO(r){
-  const legs=JSON.parse(r.legs_json);
-  return {id:r.id,type:'parlay',market:'parlay',selection:legs.length+'-selection parlay',matchup:legs.map(l=>l.name_a+' vs '+l.name_b).join(' · '),legs:legs.map(l=>({seriesId:l.seriesId,market:l.market,teamId:l.teamId,selection:l.selection_team===l.team_a?l.name_a:l.name_b,matchup:l.name_a+' vs '+l.name_b,exactWins:l.exactWins,rateX100:l.rateX100})),stake:r.stake,rateX100:r.rate_x100,potentialReturn:r.potential_return,settlementReturn:r.settlement_return,status:r.status,result:r.result,createdAt:r.created_at};
-}
-async function submitParlay(db,env,id,d){
-  const inputs=normalizeParlay(d);
-  const existing=()=>db.prepare('SELECT * FROM parlay_predictions WHERE user_id=? AND request_id=?').bind(id,d.requestId).first();
-  const reply=async r=>{
-    if(r.stake!==d.stake||JSON.stringify(JSON.parse(r.legs_json).map(parlayInput))!==JSON.stringify(inputs))reject(409,'Request already used for a different prediction.');
-    return {ok:true,prediction:parlayDTO(r),account:await account(db,id)};
+    parent.append(grid);
   };
-  let old=await existing();if(old)return reply(old);
-  await grantMonthly(db,id);
-  const live=await liveSchedule(env,true);
-  let deadline=Infinity;
-  const legs=inputs.map(l=>{
-    const s=live.series.find(x=>x.id===l.seriesId);
-    if(!s||s.locked||s.gameType!=='Regular Season'||s.gameCount!==3)reject(409,'A selected series is closed or unavailable. Refresh and select again.');
-    const m=s.markets.find(x=>x.market===l.market&&x.teamId===l.teamId&&x.exactWins===l.exactWins);
-    if(!m||s.quoteKey!==l.quoteKey||m.rateX100!==l.rateX100)reject(409,'A multiplier or schedule changed. Refresh and select again.');
-    deadline=Math.min(deadline,midnightUTC(s.startDate));
-    return {...l,team_a:s.teamIds[0],team_b:s.teamIds[1],name_a:s.teamNames[0],name_b:s.teamNames[1],game_ids:JSON.stringify(s.games.map(g=>g.id)),selection_team:l.teamId,exact_wins:l.exactWins};
+  if(s.markets?.length){
+    box.append(element('h3','','Series winner'));
+    group(box,s.markets.filter(m=>m.market==='winner'));
+    const ex=element('details','game-details');ex.append(element('summary','','Exact series result'));
+    group(ex,s.markets.filter(m=>m.market==='exact'));box.append(ex);
+  }
+  return box;
+}
+const MAX_PARLAY_LEGS=5,MAX_PARLAY_RATE=1000000;
+function seriesPayload(l){return {seriesId:l.s.id,market:l.m.market,teamId:l.m.teamId,exactWins:l.m.exactWins,rateX100:l.m.rateX100,quoteKey:l.s.quoteKey}}
+function draftRate(d){if(!d)return 0;if(d.future)return d.m.rateX100;const legs=d.legs;if(!legs.length)return 0;return Number(legs.reduce((n,l)=>n*BigInt(l.m.rateX100),1n)/(100n**BigInt(legs.length-1)))}
+function draftCount(d=pickDraft){return d?(d.future?1:d.legs.length):0}
+function editable(){return !submitting&&!pickDraft?.attempted}
+function seriesTitle(l){return l.s.teamNames[l.s.teamIds.indexOf(l.m.teamId)]+(l.m.market==='exact'?' to win '+l.m.exactWins+'–'+(3-l.m.exactWins):' to win the series')}
+function noticeSlip(text){$('pickMessage').textContent=text;showSlip(true)}
+function openPick(s,m){
+  if(submitting)return;
+  if(!session||$('account').hidden){message('Sign in with Google to make a prediction.','error');scrollAccount();return;}
+  if(pickDraft?.attempted){showSlip(true);return;}
+  if(pickDraft?.future){noticeSlip('Futures are single predictions only. Clear the current selection first.');return;}
+  if(!pickDraft){pickDraft={legs:[],requestId:crypto.randomUUID(),attempted:false};$('stake').value=''}
+  const legs=pickDraft.legs,key=seriesKey(s,m),same=legs.findIndex(l=>seriesKey(l.s,l.m)===key);
+  if(same>=0){removeLeg(same);return;}
+  if(legs.some(l=>l.s.id===s.id)){noticeSlip('Only one selection per series. Remove your first selection to choose another.');return;}
+  if(legs.length>=MAX_PARLAY_LEGS){noticeSlip('A parlay can contain up to five different series.');return;}
+  const proposed={legs:[...legs,{s,m}]};
+  if(draftRate(proposed)>MAX_PARLAY_RATE){noticeSlip('Combined multiplier exceeds the supported limit. Choose fewer selections.');return;}
+  legs.push({s,m});pickDraft.requestId=crypto.randomUUID();
+  $('pickMessage').textContent='';renderDraft();showSlip(false);
+}
+function removeLeg(index){
+  if(!editable()||!pickDraft)return;
+  if(pickDraft.future){pickDraft=null;hideSlip();return;}
+  pickDraft.legs.splice(index,1);pickDraft.requestId=crypto.randomUUID();
+  if(!pickDraft.legs.length){pickDraft=null;hideSlip();return;}
+  $('pickMessage').textContent='';renderDraft();showSlip(false);
+}
+function renderDraft(){
+  if(!pickDraft)return;
+  const d=pickDraft,count=draftCount(),root=$('slipLegs');root.replaceChildren();
+  $('pickTitle').textContent=count>1?count+'-selection parlay':'Single prediction';
+  $('pickMatch').textContent=d.future?'Season future · single prediction only':count>1?'All selections must win. Voided selections are removed.':'Select another series to create a parlay, or confirm a single.';
+  const rows=d.future?[{title:futureTitle(d.m),match:d.label,rate:d.m.rateX100}]:d.legs.map(l=>({title:seriesTitle(l),match:l.s.teamNames.join(' vs ')+' · '+dateLabel(l.s.startDate),rate:l.m.rateX100}));
+  rows.forEach((l,i)=>{
+    const row=element('div','slip-leg'),info=element('div');
+    info.append(element('strong','',l.title),element('span','small',l.match),element('span','slip-odds',(l.rate/100).toFixed(2)+'×'));
+    const b=element('button','slip-remove','×');b.type='button';b.disabled=!editable();b.setAttribute('aria-label','Remove '+l.title);b.addEventListener('click',()=>removeLeg(i));row.append(info,b);root.append(row);
   });
-  const rate=parlayRate(legs);
-  if(!Number.isSafeInteger(rate)||rate>PARLAY_MAX_RATE)reject(400,'Combined multiplier is above the supported limit (10,000×). Choose fewer selections.');
-  const potential=Math.floor(d.stake*rate/100);
+  $('addMorePicks').hidden=d.future||count>=MAX_PARLAY_LEGS||!editable();
+  $('stake').disabled=!editable();
+  $('stake').max=Math.min(currentBalance,1e9);
+  $('confirmPick').textContent=d.attempted?'Retry prediction':count>1?'Confirm parlay':'Confirm prediction';
+  $('cancelPick').textContent='Clear slip';
+  showReturn();
+}
+function showReturn(){
+  const n=Number($('stake').value),rate=draftRate(pickDraft);
+  $('combinedRate').textContent=rate?(rate/100).toFixed(2)+'×':'—';
+  $('potential').textContent=pickDraft&&Number.isSafeInteger(n)&&n>0&&n<=1e9?Math.floor(n*rate/100).toLocaleString('en-US'):'0';
+  $('available').textContent=currentBalance.toLocaleString('en-US')+' points available';
+  if(pickDraft)$('confirmPick').disabled=submitting||(!pickDraft.attempted&&(!Number.isSafeInteger(n)||n<1||n>Math.min(currentBalance,1e9)||rate>MAX_PARLAY_RATE));
+}
+$('stake').addEventListener('input',showReturn);
+$('addMorePicks').addEventListener('click',()=>{if(editable()){switchView('series');$('matchupsSection').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('cancelPick').addEventListener('click',()=>{if(!submitting){if(pickDraft?.attempted&&!confirm('Submission may have been saved. Close and check My Predictions before submitting another?'))return;pickDraft=null;hideSlip();loadHistory();}});
+$('pickForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!pickDraft||submitting)return;
+  const d=pickDraft,stake=d.stake??Number($('stake').value);
+  if(!Number.isSafeInteger(stake)||stake<1||stake>1e9||(!d.attempted&&stake>currentBalance)){$('pickMessage').textContent='Enter a valid number of available points.';return;}
+  d.stake=stake;d.attempted=true;submitting=true;renderDraft();$('cancelPick').disabled=true;$('logout').disabled=true;
+  $('pickMessage').textContent='Saving prediction…';
   try{
-    await db.prepare('INSERT INTO parlay_predictions(id,user_id,request_id,legs_json,stake,rate_x100,potential_return,deadline_utc) VALUES(?,?,?,?,?,?,?,?)').bind('parlay-'+crypto.randomUUID(),id,d.requestId,JSON.stringify(legs),d.stake,rate,potential,deadline).run();
-  }catch(e){
-    old=await existing();if(old)return reply(old);
-    if(String(e.message).includes('Insufficient points'))reject(409,'Insufficient points.');
-    if(String(e.message).includes('Prediction locked'))reject(409,'A selected series is locked.');
-    throw e;
-  }
-  return reply(await existing());
-}
-function parlayOutcome(r,live){
-  const legs=JSON.parse(r.legs_json);
-  const resolved=legs.map(l=>outcome(l,live.series.find(s=>s.id===l.seriesId),live.asOfDate));
-  // Wait for official outcomes for every leg. Missing or postponed data is not a loss.
-  if(resolved.some(o=>!o))return null;
-  const won=resolved.filter(o=>o[0]==='won').length, lost=resolved.filter(o=>o[0]==='lost').length, voided=resolved.filter(o=>o[0]==='void').length;
-  const summary=won+' won · '+lost+' lost · '+voided+' void';
-  if(lost)return ['lost',summary,0];
-  if(!won)return ['void',summary,r.stake];
-  const rate=parlayRate(legs.filter((_,i)=>resolved[i][0]==='won'));
-  return ['won',summary+(voided?' · Multiplier adjusted to '+(rate/100).toFixed(2)+'×':''),Math.floor(r.stake*rate/100)];
-}
-async function settleParlays(db,env){
-  const first=await db.prepare("SELECT id FROM parlay_predictions WHERE status='pending' LIMIT 1").first();
-  if(!first)return;
-  const live=await liveSchedule(env,true);
-  // Page through pending records without letting unresolved early rows block later ones.
-  let after='';
-  for(;;){
-    const {results}=await db.prepare("SELECT * FROM parlay_predictions WHERE status='pending' AND id>? ORDER BY id LIMIT 100").bind(after).all();
-    if(!results.length)break;
-    after=results[results.length-1].id;
-    const updates=[];
-    for(const r of results){
-      const o=parlayOutcome(r,live);
-      if(o)updates.push(db.prepare("UPDATE parlay_predictions SET status=?,result=?,settlement_return=?,settled_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'").bind(...o,r.id));
+    const r=d.future
+      ?await api('/api/futures','POST',{requestId:d.requestId,market:d.m.market,teamId:d.m.teamId,selection:d.m.selection,lineX2:d.m.lineX2,stake,rateX100:d.m.rateX100,quoteKey:d.m.quoteKey},true)
+      :d.legs.length===1
+        ?await api('/api/predictions','POST',{requestId:d.requestId,stake,...seriesPayload(d.legs[0])},true)
+        :await api('/api/parlays','POST',{requestId:d.requestId,stake,legs:d.legs.map(seriesPayload)},true);
+    pickDraft=null;hideSlip();showAccount(r.account);message(draftCount(d)>1?'Parlay submitted.':'Prediction submitted.','success');$('status').scrollIntoView({block:'nearest'});loadSchedule();loadFutures();
+  }catch(err){
+    $('pickMessage').textContent=err.message;
+    if(err.status===400||err.status===409){pickDraft=null;hideSlip();message(err.message,'error');$('status').scrollIntoView({block:'nearest'});loadSchedule();loadFutures();loadHistory();}
+    else if(err.status===401){pickDraft=null;hideSlip();saveSession('');startLogin();}
+    else{$('pickMessage').textContent+=' Retry the same prediction to safely check whether it was saved.';}
+  }finally{submitting=false;$('cancelPick').disabled=false;$('logout').disabled=false;if(pickDraft)renderDraft();}
+});
+async function loadHistory(){
+  if(!session)return;
+  const token=session;
+  try{
+    const r=await api('/api/predictions','GET',undefined,true);
+    if(token!==session)return;
+    const list=$('predictionHistory');list.replaceChildren();
+    for(const p of r.predictions){
+      const card=element('div','history-row');
+      const left=element('div');left.append(element('strong','',p.selection+((p.type==='future'||p.type==='parlay')?'':p.market==='exact'?' '+p.exactWins+'–'+(3-p.exactWins):' · series winner')),element('p','small',p.matchup+' · '+p.stake.toLocaleString('en-US')+' points × '+(p.rateX100/100).toFixed(2)),element('p','small',p.result||'Potential return: '+p.potentialReturn.toLocaleString('en-US')+' points'));
+      if(p.type==='parlay'&&Array.isArray(p.legs)){const ul=element('ul','history-legs');for(const l of p.legs){ul.append(element('li','',l.selection+(l.market==='exact'?' '+l.exactWins+'–'+(3-l.exactWins):' to win')+' · '+l.matchup+' · '+(l.rateX100/100).toFixed(2)+'×'))}left.append(ul);if(p.settlementReturn!==null&&p.settlementReturn!==undefined)left.append(element('p','small','Settled return: '+number(p.settlementReturn)+' points'))}
+      card.append(left,element('span','match-state '+(p.status==='won'?'won':''),p.status));list.append(card);
     }
-    for(let i=0;i<updates.length;i+=24)await db.batch(updates.slice(i,i+24));
-    if(results.length<100)break;
+    if(!r.predictions.length)list.append(element('p','small','No predictions yet.'));
+  }catch(e){if(token===session)$('predictionHistory').textContent=e.message;}
+}
+$('refreshHistory').addEventListener('click',refreshAccount);
+
+let futuresData=null,futuresBusy=false,leaderBusy=false;
+function futureTitle(o){
+  return o.teamName+(o.market==='total_wins'?' · '+(o.selection==='over'?'Over':'Under')+' '+(o.lineX2/2)+' wins':'');
+}
+function renderFutures(){
+  const root=$('futuresOptions');root.replaceChildren();
+  if(!futuresData)return;
+  const market=futuresData.markets.find(m=>m.market===$('futureMarket').value);
+  if(!market||!market.options.length){root.append(element('p','small',futuresData.reason||'No predictions currently available for this market.'));return}
+  const sorted=[...market.options].sort((a,b)=>market.market==='total_wins'?a.teamName.localeCompare(b.teamName)||a.selection.localeCompare(b.selection):a.rateX100-b.rateX100||a.teamName.localeCompare(b.teamName));
+  const grid=element('div','futures-grid');
+  for(const o of sorted){
+    const b=element('button','future-option');b.type='button';
+    const team=club(o.teamId,o.teamName);
+    const info=element('div','future-caption');info.append(team);
+    if(o.market==='total_wins')info.append(element('span','small',(o.selection==='over'?'Over ':'Under ')+(o.lineX2/2)+' wins'));
+    b.append(info,element('strong','future-rate',(o.rateX100/100).toFixed(2)+'×'));
+    b.dataset.pickKey=futureKey(o);b.addEventListener('click',()=>openFuture(o,market.label));grid.append(b);
   }
+  root.append(grid);syncSelection();
+}
+async function loadFutures(){
+  if(futuresBusy)return;futuresBusy=true;$('refreshFutures').disabled=true;
+  try{
+    const r=await api('/api/futures');futuresData=r;
+    $('futuresStatus').textContent=r.open?'Open until midnight CT on '+dateLabel(r.deadline)+'. Multipliers update with verified results.':r.reason||'Futures unavailable.';
+    renderFutures();
+  }catch(e){futuresData=null;$('futuresOptions').replaceChildren();$('futuresStatus').textContent=e.message}
+  finally{futuresBusy=false;$('refreshFutures').disabled=false}
+}
+function openFuture(o,label){
+  if(submitting)return;
+  if(!session||$('account').hidden){message('Sign in with Google to make a prediction.','error');scrollAccount();return}
+  if(pickDraft?.attempted){showSlip(true);return}
+  if(pickDraft&&!pickDraft.future){noticeSlip('Futures are single predictions only. Clear your series selections first.');return;}
+  if(pickDraft?.future&&futureKey(pickDraft.m)===futureKey(o)){removeLeg(0);return;}
+  pickDraft={future:true,m:o,label,requestId:crypto.randomUUID(),attempted:false};
+  $('stake').value='';$('pickMessage').textContent='';renderDraft();showSlip(true);
+}
+function number(n){return Number(n).toLocaleString('en-US')}
+async function loadLeaderboard(){
+  if(leaderBusy)return;leaderBusy=true;$('refreshLeaderboard').disabled=true;
+  try{
+    const r=await api('/api/leaderboard');const tbody=$('leaderRows');tbody.replaceChildren();const top=$('topRanks');top.replaceChildren();for(const p of r.entries.slice(0,5)){const row=element('div','rankrow');row.append(element('span','rank',String(p.rank)),element('span','avatar',p.name.slice(0,2).toUpperCase()),element('strong','',p.name),element('b','',number(p.points)));top.append(row)}if(!r.entries.length)top.textContent='No players have joined yet.';
+    for(const player of r.entries){
+      const row=element('tr');
+      row.append(element('td','leader-rank',String(player.rank)),element('td','leader-name',player.name),element('td','point-cell',number(player.available)),element('td','point-cell',number(player.pending)),element('td','leader-total point-cell',number(player.points)));
+      tbody.append(row);
+    }
+    $('leaderStatus').textContent=r.entries.length?'Showing up to 100 players. Tied totals share a rank.':'No players have joined yet.';
+  }catch(e){$('leaderRows').replaceChildren();$('leaderStatus').textContent=e.message;$('topRanks').textContent=e.message}
+  finally{leaderBusy=false;$('refreshLeaderboard').disabled=false}
+}
+$('futureMarket').addEventListener('change',renderFutures);
+$('refreshFutures').addEventListener('click',loadFutures);
+$('refreshLeaderboard').addEventListener('click',loadLeaderboard);
+
+
+function switchView(view){
+  for(const tab of document.querySelectorAll('[data-view]')){
+    const active=tab.dataset.view===view;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));
+    $('view-'+tab.dataset.view).hidden=!active;
+  }
+}
+for(const tab of document.querySelectorAll('[data-view]'))tab.addEventListener('click',()=>switchView(tab.dataset.view));
+$('fullLeaderboard').addEventListener('click',()=>{switchView('leaderboard');$('view-leaderboard').scrollIntoView({behavior:'smooth',block:'start'})});
+function scrollAccount(){$('accountPanel').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('heroAccount').addEventListener('click',scrollAccount);
+$('historySignIn').addEventListener('click',scrollAccount);
+$('viewSlip').addEventListener('click',()=> $('slipPanel').scrollIntoView({behavior:'smooth',block:'nearest'}));
+function seriesKey(s,m){return JSON.stringify(['series',s.id,m.market,m.teamId,m.exactWins])}
+function futureKey(o){return JSON.stringify(['future',o.market,o.teamId,o.selection,o.lineX2])}
+function syncSelection(){
+  const keys=new Set(pickDraft?(pickDraft.future?[futureKey(pickDraft.m)]:pickDraft.legs.map(l=>seriesKey(l.s,l.m))):[]);
+  for(const b of document.querySelectorAll('[data-pick-key]')){const active=keys.has(b.dataset.pickKey);b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))}
+}
+function showSlip(force=false){
+  const count=draftCount();
+  $('pickDialog').hidden=false;$('slipEmpty').hidden=true;$('slipCount').textContent=count+' selection'+(count===1?'':'s');$('viewSlip').textContent='Slip ('+count+')';syncSelection();
+  if(force||window.innerWidth>700)$('slipPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hideSlip(){
+  $('pickDialog').hidden=true;$('slipEmpty').hidden=false;$('slipCount').textContent='0 selections';$('viewSlip').textContent='Slip (0)';syncSelection();
 }
 
-async function leaderboard(db){
-  // Committed points count at face value, not their potential returns.
-  const {results}=await db.prepare(`WITH committed AS (
-    SELECT user_id,SUM(stake) pending FROM (
-    SELECT user_id,stake FROM predictions WHERE status='pending'
-    UNION ALL SELECT user_id,stake FROM future_predictions WHERE status='pending'
-    UNION ALL SELECT user_id,stake FROM parlay_predictions WHERE status='pending') GROUP BY user_id
-  ), scores AS (
-    SELECT u.display_name name,w.balance available,COALESCE(c.pending,0) pending,
-      w.balance+COALESCE(c.pending,0) points,u.id internal_id
-    FROM users u JOIN wallets w ON w.user_id=u.id LEFT JOIN committed c ON c.user_id=u.id
-  ), ranked AS (
-    SELECT RANK() OVER (ORDER BY points DESC) rank,name,available,pending,points,internal_id FROM scores
-  ) SELECT rank,name,available,pending,points FROM ranked ORDER BY rank,name,internal_id LIMIT 100`).all();
-  return {ok:true,entries:results};
+if(['https://sandlotwiffleballleague.com','https://www.sandlotwiffleballleague.com'].includes(location.origin)){
+  loadSchedule();loadFutures();loadLeaderboard();
+  setInterval(()=>{loadSchedule();loadFutures();loadLeaderboard();if(session&&!submitting)loadHistory()},120000);
 }
-
-export default {
-  async scheduled(controller,env,ctx){
-    if(!env.DB)throw Error("DB binding missing");
-    await grantMonthly(env.DB);
-    try{await settlePending(env.DB,env);}finally{try{await settleFutures(env.DB,env);}finally{await settleParlays(env.DB,env);}}
-  },
-  async fetch(request,env){
-    const url=new URL(request.url),origin=request.headers.get('Origin')||'';
-    const allowed=ORIGINS.has(origin);
-    const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin',...(allowed?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Max-Age':'600'}:{})};
-    const json=(data,status=200)=>Response.json(data,{status,headers});
-    if(request.method==='OPTIONS')return new Response(null,{status:allowed?204:403,headers});
-    if(origin&&!allowed)return json({ok:false,error:'Origin not allowed.'},403);
-    if(!env.DB)return json({ok:false,error:'DB binding missing.'},503);
-    const db=env.DB,path=url.pathname,method=request.method;
-    try{
-      if(method==='GET'&&['/','/api/health'].includes(path)){const result=await health(db,env);return json(result,result.ok?200:503);}
-      if(method==='GET'&&path==='/api/schedule')return json(await liveSchedule(env));
-      if(method==='GET'&&path==='/api/futures')return json({ok:true,...futuresBoard(await liveSchedule(env),await officialFutures(db))});
-      if(method==='GET'&&path==='/api/leaderboard')return json(await leaderboard(db));
-      if(!allowed)reject(403,'Open the Pick’em page on the SWL website.');
-      // Optional Cloudflare rate limiting binding: configure before announcing public access.
-      if(env.AUTH_RATE_LIMITER && method==='POST'){
-        const key=request.headers.get('CF-Connecting-IP')||'unknown';
-        const {success}=await env.AUTH_RATE_LIMITER.limit({key});
-        if(!success)reject(429,'Too many requests. Please wait a minute and retry.');
-      }
-      if(method==='POST'&&path==='/api/auth/challenge'){
-        await body(request);
-        const nonce=random(),verifier=random(),t=now();
-        await db.batch([
-          db.prepare('DELETE FROM auth_challenges WHERE expires_at<=?').bind(t),
-          db.prepare('INSERT INTO auth_challenges(nonce,verifier_hash,expires_at) VALUES(?,?,?)').bind(nonce,await hash(verifier),t+600)
-        ]);
-        return json({ok:true,nonce,verifier});
-      }
-      if(method==='POST'&&path==='/api/auth/google'){
-        const data=await body(request);
-        if(!tokenShape(data.verifier))reject(401,'Sign-in challenge invalid.');
-        const claims=await verifyGoogle(data.credential);
-        const t=now();
-        const consumed=await db.prepare('DELETE FROM auth_challenges WHERE nonce=? AND verifier_hash=? AND expires_at>? RETURNING nonce').bind(claims.nonce,await hash(data.verifier),t).first();
-        if(!consumed)reject(401,'Sign-in challenge expired or already used. Start again.');
-        const userId=crypto.randomUUID(),name='Player-'+random().slice(0,8),subject='google:'+claims.sub;
-        const raw=random(),digest=await hash(raw);
-        await db.batch([
-          db.prepare('INSERT INTO users(id,auth_subject,display_name) VALUES(?,?,?) ON CONFLICT(auth_subject) DO NOTHING').bind(userId,subject,name),
-          db.prepare('DELETE FROM sessions WHERE expires_at<=?').bind(t),
-          db.prepare('INSERT INTO sessions(token_hash,user_id,expires_at) SELECT ?,id,? FROM users WHERE auth_subject=?').bind(digest,t+43200,subject)
-        ]);
-        const user=await db.prepare('SELECT id FROM users WHERE auth_subject=?').bind(subject).first();
-        return json({ok:true,sessionToken:raw,account:await account(db,user.id)});
-      }
-      if(method==='POST'&&path==='/api/parlays'){const session=await authenticate(db,request);return json(await submitParlay(db,env,session.id,await body(request)));}
-      if(method==='POST'&&path==='/api/futures'){const session=await authenticate(db,request);return json(await submitFuture(db,env,session.id,await body(request)));}
-      if(method==='GET'&&path==='/api/predictions'){const session=await authenticate(db,request);return json({ok:true,predictions:await history(db,session.id)});}
-      if(method==='POST'&&path==='/api/predictions'){const session=await authenticate(db,request);return json(await submitPick(db,env,session.id,await body(request)));}
-      if(method==='GET'&&path==='/api/me'){const session=await authenticate(db,request);return json({ok:true,account:await account(db,session.id)});}
-      if(method==='POST'&&path==='/api/profile'){
-        const session=await authenticate(db,request),data=await body(request),name=normalizedName(data.displayName);
-        await db.prepare('UPDATE users SET display_name=? WHERE id=?').bind(name,session.id).run();
-        return json({ok:true,account:await account(db,session.id)});
-      }
-      if(method==='POST'&&path==='/api/logout'){
-        const session=await authenticate(db,request);
-        await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(session.digest).run();
-        return json({ok:true});
-      }
-      return json({ok:false,error:'Route not found.'},404);
-    }catch(error){
-      if(error instanceof HttpError)return json({ok:false,error:error.message},error.status);
-      console.error('SWL Pickem Stage 6:',error.message);
-      return json({ok:false,error:'Pick’em service unavailable. Please retry.'},503);
-    }
-  }
-};
+</script>
+</body>
+</html>
