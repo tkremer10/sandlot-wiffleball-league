@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<title>SWL Pick'em | Account Test</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1c283a;--line:#354356;--muted:#b5c2d2;--text:#f7f9fc;--red:#df3e49;--green:#7cdda8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}header{border-bottom:1px solid var(--line);background:#0b111c} a{color:inherit} .wrap{width:min(100% - 36px,900px);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.brand img{width:60px;height:60px;object-fit:contain}.nav a{font-size:13px;color:var(--muted);text-decoration:none}.hero{padding:56px 0 24px}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1;letter-spacing:-.055em;margin:0 0 12px}.hero p{color:var(--muted);margin:0;max-width:570px}.card{padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0002;margin:0 0 24px}.card h2{margin:0 0 8px;letter-spacing:-.025em}.card p{color:var(--muted)}.status{color:var(--muted);min-height:25px;margin:12px 0 0}.error{color:#ffaaaa}.success{color:var(--green)}.balance{font-size:clamp(38px,7vw,61px);font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--green)}.balance-label{font-size:13px;color:var(--muted);font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.divider{border:0;border-top:1px solid var(--line);margin:24px 0}label{display:block;font-weight:700;margin-bottom:5px} input{display:block;width:100%;background:#101827;border:1px solid #5a6a80;border-radius:8px;padding:12px;color:var(--text);font:inherit}button{background:var(--red);color:white;font:inherit;font-weight:750;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}button.secondary{background:transparent;border:1px solid #607086}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #a9dcff;outline-offset:3px}.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}[hidden]{display:none!important}footer{padding:24px 0;color:var(--muted);font-size:12px}@media(max-width:520px){.card{padding:20px}.hero{padding-top:32px}.brand img{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand"><img src="swl-logo.png" alt="SWL" onerror="this.hidden=true">Sandlot Wiffle Ball League</div><a href="index.html">League home</a></div></header>
+<main class="wrap">
+<section class="hero"><h1>SWL Pick'em</h1><p>Private account test. Sign in to check your virtual points balance. No real money, purchases, or cash redemption.</p></section>
+<section id="login" class="card">
+<h2>Sign in to your account</h2><p>Use your approved Google account. Your first sign-in creates your account and awards 1,000 virtual points.</p>
+<div id="googleButton" aria-label="Google sign-in"></div><button id="retry" class="secondary" type="button" hidden>Restart sign-in</button>
+<p class="small">During this private test, only the configured Google account can register. We store your Google account identifier, your chosen display name, points and temporary login sessions. We do not store your Google password or email address.</p>
+</section>
+<section id="account" class="card" hidden>
+<div class="row"><div><h2 id="welcome">Your account</h2><div class="balance-label">Available virtual points</div><div class="balance" id="balance">—</div></div><button type="button" id="logout" class="secondary">Sign out</button></div>
+<hr class="divider">
+<form id="profile"><label for="name">Leaderboard display name</label><input id="name" required maxlength="32" autocomplete="off" placeholder="Choose a display name"><div class="actions"><button id="save" type="submit">Save name</button><button id="refresh" class="secondary" type="button">Refresh points</button></div></form>
+<p class="small">Monthly credits and the prediction game will be activated in a later stage.</p>
+</section>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</main><footer class="wrap">© Sandlot Wiffle Ball League · Free virtual points only</footer>
+<script>
+'use strict';
+const CLIENT_ID='996244461432-vlrc9b4h47env2e3il0gg9vgep8jmtec.apps.googleusercontent.com';
+const API='https://swl-pickem-api.sandlotwiffleball-2022.workers.dev';
+const KEY='swl-pickem-test-session-v1';
+const $=id=>document.getElementById(id);
+let session='',challenge=null,busy=false,challengeTimer=null;
+try{session=sessionStorage.getItem(KEY)||''}catch{}
+function message(text,kind=''){ $('status').textContent=text;$('status').className='status '+kind; }
+function saveSession(value){session=value;try{if(value)sessionStorage.setItem(KEY,value);else sessionStorage.removeItem(KEY)}catch{}}
+async function api(path,method='GET',data,authenticated=false){
+  const headers={};const options={method,headers,cache:'no-store'};
+  if(data!==undefined){headers['Content-Type']='application/json';options.body=JSON.stringify(data)}
+  if(authenticated&&session)headers.Authorization='Bearer '+session;
+  const response=await fetch(API+path,options);
+  let result;try{result=await response.json()}catch{throw Error('The Pick’em Worker did not return JSON. Check its deployment and address.')}
+  if(!response.ok||!result.ok){const e=new Error(result.error||'Request failed.');e.status=response.status;throw e}
+  return result;
+}
+function showAccount(a){clearTimeout(challengeTimer);$('login').hidden=true;$('account').hidden=false;$('welcome').textContent='Welcome, '+a.displayName;$('name').value=a.displayName;$('balance').textContent=Number(a.balance).toLocaleString('en-US');message('Signed in.','success')}
+function showLogin(){ $('account').hidden=true;$('login').hidden=false;$('googleButton').replaceChildren();$('retry').hidden=true; }
+let googleLoad;
+function loadGoogle(){
+  if(window.google?.accounts?.id)return Promise.resolve();
+  if(!googleLoad)googleLoad=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.onload=()=>resolve();script.onerror=()=>{script.remove();googleLoad=null;reject(Error('Google Sign-In could not load.'))};document.head.append(script)});
+  return googleLoad;
+}
+async function startLogin(){
+  if(busy)return;
+  busy=true;clearTimeout(challengeTimer);challenge=null;showLogin();message('Preparing Google Sign-In…');
+  try{
+    await loadGoogle();
+    challenge=await api('/api/auth/challenge','POST',{});
+    google.accounts.id.initialize({client_id:CLIENT_ID,nonce:challenge.nonce,callback:googleCredential,auto_select:false});
+    google.accounts.id.renderButton($('googleButton'),{theme:'outline',size:'large',text:'signin_with',shape:'rectangular'});
+    message('');challengeTimer=setTimeout(()=>{if(!session&&!busy){challenge=null;$('googleButton').replaceChildren();$('retry').hidden=false;message('Sign-in expired. Restart sign-in.','error')}},570000);
+  }catch(error){message(error.message,'error');$('retry').hidden=false}
+  finally{busy=false}
+}
+async function googleCredential(response){
+  if(busy||!challenge)return;
+  busy=true;clearTimeout(challengeTimer);$('googleButton').replaceChildren();message('Verifying your Google account…');
+  const verifier=challenge.verifier;challenge=null;
+  try{
+    const result=await api('/api/auth/google','POST',{credential:response.credential,verifier});
+    saveSession(result.sessionToken);showAccount(result.account);
+  }catch(error){message(error.message,'error');$('retry').hidden=false}
+  finally{busy=false}
+}
+$('retry').addEventListener('click',startLogin);
+async function refreshAccount(){
+  try{const result=await api('/api/me','GET',undefined,true);showAccount(result.account)}
+  catch(error){if(error.status===401){saveSession('');await startLogin()}else{message(error.message,'error')}}
+}
+$('refresh').addEventListener('click',refreshAccount);
+$('profile').addEventListener('submit',async e=>{
+  e.preventDefault();$('save').disabled=true;
+  try{const result=await api('/api/profile','POST',{displayName:$('name').value},true);showAccount(result.account);message('Display name saved.','success')}
+  catch(error){if(error.status===401){saveSession('');await startLogin()}else message(error.message,'error')}
+  finally{$('save').disabled=false}
+});
+$('logout').addEventListener('click',async()=>{
+  $('logout').disabled=true;
+  try{await api('/api/logout','POST',{},true);saveSession('');window.google?.accounts?.id?.disableAutoSelect();await startLogin()}
+  catch(error){if(error.status===401){saveSession('');await startLogin()}else message('Sign-out failed. Please retry.','error')}
+  finally{$('logout').disabled=false}
+});
+(async()=>{
+  if(!['https://sandlotwiffleballleague.com','https://www.sandlotwiffleballleague.com'].includes(location.origin)){message('Upload this file to the SWL website to test Google Sign-In.','error');return}
+  if(session){
+    try{const result=await api('/api/me','GET',undefined,true);showAccount(result.account);return}
+    catch(error){if(error.status===401)saveSession('');else{message('Account check failed. Refresh this page to retry.','error');return}}
+  }
+  await startLogin();
+})();
+</script>
+</body>
+</html>
