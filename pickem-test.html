@@ -5,47 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101827">
 <title>SWL Pick'em | 2027 Season</title>
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#1c283a;--line:#354356;--muted:#b5c2d2;--text:#f7f9fc;--red:#df3e49;--green:#7cdda8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}header{border-bottom:1px solid var(--line);background:#0b111c} a{color:inherit} .wrap{width:min(100% - 36px,900px);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.brand img{width:60px;height:60px;object-fit:contain}.nav a{font-size:13px;color:var(--muted);text-decoration:none}.hero{padding:56px 0 24px}.hero h1{font-size:clamp(36px,7vw,64px);line-height:1;letter-spacing:-.055em;margin:0 0 12px}.hero p{color:var(--muted);margin:0;max-width:570px}.card{padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0002;margin:0 0 24px}.card h2{margin:0 0 8px;letter-spacing:-.025em}.card p{color:var(--muted)}.status{color:var(--muted);min-height:25px;margin:12px 0 0}.error{color:#ffaaaa}.success{color:var(--green)}.balance{font-size:clamp(38px,7vw,61px);font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--green)}.balance-label{font-size:13px;color:var(--muted);font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.divider{border:0;border-top:1px solid var(--line);margin:24px 0}label{display:block;font-weight:700;margin-bottom:5px} input{display:block;width:100%;background:#101827;border:1px solid #5a6a80;border-radius:8px;padding:12px;color:var(--text);font:inherit}button{background:var(--red);color:white;font:inherit;font-weight:750;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}button.secondary{background:transparent;border:1px solid #607086}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #a9dcff;outline-offset:3px}.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}[hidden]{display:none!important}footer{padding:24px 0;color:var(--muted);font-size:12px}@media(max-width:520px){.card{padding:20px}.hero{padding-top:32px}.brand img{width:44px;height:44px}}
-.schedule{border-top:1px solid var(--line);padding:24px 0 36px}.schedule-head h2{font-size:28px;margin:0;letter-spacing:-.035em}.schedule-head p{margin:3px 0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.filters label{font-size:12px;color:var(--muted)}select{display:block;margin-top:4px;width:100%;padding:10px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit}.matches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.match{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.match-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.match-state{color:var(--green);font-weight:800}.match-state.closed{color:#ffb0ad}.duel{display:grid;grid-template-columns:1fr 20px 1fr;gap:8px;align-items:center;margin:18px 0}.club{display:flex;align-items:center;gap:8px;min-width:0}.club:last-child{flex-direction:row-reverse;text-align:right}.crest{width:44px;height:44px;flex:0 0 44px;border-radius:8px;background:#101827;display:grid;place-items:center;overflow:hidden}.crest img{width:100%;height:100%;object-fit:contain;grid-area:1/1}.crest-fallback{grid-area:1/1;font-weight:850;color:var(--muted);font-size:12px}.team-name{line-height:1.2;font-size:13px;overflow-wrap:anywhere}.versus{font-size:10px;color:var(--muted);font-weight:900;text-align:center}.match-note{font-size:11px;color:var(--muted);margin:0 0 9px}.game-details{font-size:12px;border-top:1px solid var(--line);padding-top:9px}.game-details summary{cursor:pointer;font-weight:700}.game-line{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;color:var(--muted);margin-top:6px}.game-line strong{font-size:11px;text-align:right;color:var(--text)}@media(max-width:760px){.matches{grid-template-columns:1fr}}@media(max-width:390px){.crest{width:34px;height:34px;flex-basis:34px}.team-name{font-size:12px}.duel{gap:5px}}
- 
-.markets h3{font-size:15px;margin:12px 0 8px}.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.market-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:#192333;border:1px solid #465369;color:#fff;padding:10px;font-size:13px;min-width:0;white-space:normal}.market-btn strong{color:#a1e6b5;white-space:nowrap}.market-btn:hover{background:#29394e}.history-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-top:1px solid #394354;padding:13px 0}.history-row p{margin:4px 0}.won{color:#a1e6b5}dialog{max-width:min(92vw,480px);width:100%;background:#202838;color:#fff;border:1px solid #556174;border-radius:16px;padding:24px}dialog::backdrop{background:#000a}dialog h2{margin-top:0}dialog input{margin:8px 0}.market-grid button{font-weight:600} @media(max-width:450px){.market-grid{grid-template-columns:1fr}}
-
-.futures-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.future-option{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#192333;border:1px solid #465369;color:#fff;padding:10px;min-width:0}.future-option:hover{background:#29394e}.future-caption{min-width:0}.future-caption .club{flex-direction:row;text-align:left}.future-caption .small{display:block;margin-left:52px}.future-rate{color:var(--green);white-space:nowrap}.section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.section-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:13px;color:var(--text)}.leader-scroll{overflow-x:auto}.leader-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}.leader-table th,.leader-table td{padding:10px 8px;text-align:left;border-top:1px solid var(--line)}.leader-table th{font-size:11px;color:var(--muted);white-space:nowrap}.leader-table .point-cell{text-align:right;font-variant-numeric:tabular-nums}.leader-name{overflow-wrap:anywhere;max-width:180px;font-weight:700}.leader-total{color:var(--green);font-weight:800}.leader-rank{font-weight:800}.leader-table tr:nth-child(-n+3) .leader-rank{color:#f3d17e}@media(max-width:600px){.futures-grid{grid-template-columns:1fr}}
+:root{color-scheme:light;--navy:#101827;--navy2:#1e2d43;--red:#d93744;--cream:#f5f1e8;--paper:#fff;--ink:#182132;--muted:#697587;--line:#e0e4e9;--gold:#f3c66c;--green:#16754e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,select{cursor:pointer}button{border:0;background:var(--red);color:white;border-radius:8px;padding:10px 13px;font-weight:800}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4a91dd;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.nav{background:#0b111c;color:white;border-bottom:1px solid #ffffff15}.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:66px;height:46px;object-fit:contain}.brand b{display:block;font-size:12px;letter-spacing:.07em}.brand small{font-size:10px;color:#b6c3d4;letter-spacing:.1em}.home-link{font-size:12px;color:#c6d0dd;white-space:nowrap}.hero{background:linear-gradient(112deg,#101827,#1d3049 75%,#2a3e59);color:white;border-bottom:4px solid var(--red);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:480px;height:480px;border:1px solid #ffffff0e;border-radius:50%;box-shadow:0 0 0 36px #ffffff06,0 0 0 72px #ffffff05;pointer-events:none}.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:47px 0 43px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.17em;font-weight:900;color:#ff8389}h1{font-size:clamp(42px,6.5vw,76px);line-height:.98;letter-spacing:-.065em;margin:10px 0 13px;font-weight:950}h1 span{color:var(--gold)}.hero p{margin:0;color:#c6d0dd;max-width:550px}.wallet{width:290px;flex:0 0 290px;padding:20px 24px;background:#ffffff0b;border:1px solid #ffffff22;border-radius:14px}.wallet-label{font-size:11px;color:#b9c5d6;font-weight:750;text-transform:uppercase;letter-spacing:.1em}.wallet-num{font-size:39px;line-height:1.2;letter-spacing:-.05em;color:var(--gold);font-weight:950;margin:3px 0;overflow-wrap:anywhere}.wallet-num small{font-size:14px;letter-spacing:0}.wallet-foot{color:#b9c5d6;font-size:11px}.wallet-link{color:var(--gold);background:transparent;padding:7px 0 0;text-align:left;font-size:12px}.toolbar{background:white;border-bottom:1px solid var(--line)}.toolbar-inner{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:62px}.tabs{display:flex;gap:26px;overflow:auto;white-space:nowrap;min-width:0}.tab{background:none;color:var(--muted);border-bottom:3px solid transparent;border-radius:0;padding:20px 0 17px;font-weight:800;font-size:13px;flex-shrink:0}.tab.active{color:var(--navy);border-color:var(--red)}.secondary{background:white;border:1px solid #cbd3dd;color:var(--navy);font-size:12px;font-weight:750}.secondary:hover{background:#f2f4f7}#viewSlip{flex-shrink:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding:32px 0 60px;align-items:start}.content{min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.card{background:white;border:1px solid var(--line);padding:22px;border-radius:14px;box-shadow:0 4px 14px #10182706}.card h2,.schedule-head h2{font-size:28px;letter-spacing:-.045em;line-height:1.2;margin:0 0 5px}.card p{margin:8px 0}.small{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:13px;margin:0 0 12px;color:var(--muted);overflow-wrap:anywhere}.status:empty{display:none}.status.success{color:var(--green)}.status.error,#pickMessage:not(:empty){color:#ae2633}.status.success:not(:empty),.status.error:not(:empty){padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.filters label{font-size:12px;color:var(--muted)}label{display:block;font-weight:800;font-size:12px;margin-bottom:5px}input,select{display:block;width:100%;background:white;border:1px solid #cbd3dd;border-radius:8px;color:var(--ink);padding:10px 12px}select{margin-top:4px}.matches{display:grid;gap:12px;margin:16px 0}.match{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;box-shadow:0 4px 12px #10182704}.featured{background:linear-gradient(110deg,#18263b,#283d5a);color:white;border-color:#253954;box-shadow:0 12px 26px #10182713;padding:20px}.match-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted)}.match-state{color:var(--green);font-weight:850}.match-state.closed{color:#b8303a}.featured .match-head{color:#c5d1e0}.featured .match-state{color:var(--gold)}.duel{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:8px;align-items:center;margin:20px 0}.club{display:flex;align-items:center;gap:12px;min-width:0}.duel .club:last-child{flex-direction:row-reverse;text-align:right}.crest{width:46px;height:46px;flex:0 0 46px;border-radius:9px;background:#e9edf2;display:grid;place-items:center;overflow:hidden}.featured .crest{width:58px;height:58px;flex-basis:58px;background:#ffffff16}.crest img{width:100%;height:100%;object-fit:contain;grid-area:1/1}.crest-fallback{grid-area:1/1;font-weight:950;font-size:13px}.team-name{line-height:1.18;font-size:15px;overflow-wrap:anywhere}.featured .team-name{font-size:18px}.versus{font-size:11px;color:var(--muted);font-weight:900;text-align:center}.match-note{font-size:11px;color:var(--muted);margin:0 0 9px}.game-details{font-size:12px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.game-details summary{cursor:pointer;font-weight:750}.game-line{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;color:var(--muted);margin-top:6px}.game-line strong{font-size:11px;text-align:right;color:var(--ink)}.featured .versus,.featured .match-note,.featured .game-line{color:#b9c7d9}.featured .game-details,.featured .game-line{border-color:#ffffff25}.featured .game-line strong{color:white}
+.markets h3{font-size:12px;margin:12px 0 8px}.market-grid,.futures-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.market-btn,.future-option{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#f8f9fb;border:1px solid #dce2eb;color:var(--ink);padding:12px;font-size:13px;min-height:55px;min-width:0;white-space:normal}.market-btn strong,.future-rate{font-size:17px;color:var(--navy);white-space:nowrap;font-weight:900}.market-btn:hover,.market-btn.selected,.future-option:hover,.future-option.selected{border-color:var(--red);background:#fff2f3}.featured .market-btn{background:#ffffff12;color:white;border-color:#ffffff29}.featured .market-btn strong{color:var(--gold)}.featured .market-btn:hover,.featured .market-btn.selected{border-color:var(--gold);background:#ffffff24}.future-caption{min-width:0}.future-caption .small{display:block;margin-left:58px}.future-option .team-name{font-size:13px}.future-option .crest{width:40px;height:40px;flex-basis:40px}
+.sidebar{display:grid;gap:16px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #10182707}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:white;padding:15px 18px}.panel-head h3{font-size:15px;margin:0;font-weight:850}.panel-head small{color:#bac7d6;font-size:11px}.panel-body{padding:18px}.panel-body .card{padding:0;border:0;box-shadow:none;margin:0}.panel-body .card h2{font-size:18px}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:12px;line-height:1.65}.empty b{display:block;color:var(--ink);font-size:14px;margin:7px 0}.empty-icon{display:grid;place-items:center;width:44px;height:44px;margin:auto;background:#edf0f4;border-radius:50%;font-size:25px;color:#8b98aa}.balance{color:var(--green);font-size:33px;font-weight:950;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.balance-label{font-size:11px;color:var(--muted);font-weight:750}.divider{border:0;border-top:1px solid var(--line);margin:16px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.panel-body .actions button{flex:1}.panel-body input{min-width:0}.panel-body #googleButton{max-width:100%;overflow:hidden}.panel-body #googleButton iframe{max-width:100%}#pickTitle{font-size:20px;letter-spacing:-.03em;line-height:1.25;margin:0 0 5px}#pickMatch{margin:0 0 16px}#stake{font-size:19px;font-weight:800}.return{background:#edf6f0;color:#186b47;padding:13px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:10px}.return small{display:block;font-size:10px}.return strong{font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#pickMessage{font-size:12px;overflow-wrap:anywhere}#pickMessage:empty{display:none}.rankrow{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #edf0f3}.rankrow:last-child{border:0}.rank{color:#697587;font-weight:900;width:19px;text-align:center}.rankrow:first-child .rank{color:#9b6819}.avatar{display:grid;place-items:center;background:#e9edf2;border-radius:50%;height:31px;width:31px;flex:0 0 31px;color:var(--navy);font-size:11px;font-weight:900}.rankrow strong{flex:1;font-size:12px;overflow-wrap:anywhere;min-width:0}.rankrow b{font-size:13px;font-variant-numeric:tabular-nums;color:var(--green)}.full{width:100%;margin-top:10px}.notice{padding:14px 18px;background:#fff9ed;border:1px solid #eadbb9;border-radius:10px;color:#66532f;font-size:12px;line-height:1.5}.history-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-top:1px solid var(--line);padding:13px 0}.history-row p{margin:4px 0}.won{color:var(--green)}.leader-scroll{overflow-x:auto}.leader-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}.leader-table th,.leader-table td{padding:12px 8px;text-align:left;border-top:1px solid var(--line)}.leader-table th{font-size:11px;color:var(--muted);white-space:nowrap}.leader-table .point-cell{text-align:right;font-variant-numeric:tabular-nums}.leader-name{overflow-wrap:anywhere;max-width:180px;font-weight:700}.leader-total{color:var(--green);font-weight:800}.leader-rank{font-weight:800}.leader-table tbody tr:nth-child(-n+3) .leader-rank{color:#9b6819}.footer{background:#0b111c;color:#aab5c6;font-size:11px;padding:22px 0}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.crest[data-team=biscuits]{background:#d92f3a;color:#fff}.crest[data-team=sluggers]{background:#ffdf35;color:#244f91}.crest[data-team=pitchers]{background:#f58220;color:#171717}.crest[data-team=hammerheads]{background:#8ed8f8;color:#174563}.crest[data-team=curve-ballers]{background:#4a256e;color:#ffd766}.crest[data-team=brew-crew]{background:#2457a6;color:#ffdf35}.crest[data-team=flamingos]{background:#ed94bd;color:#631337}.crest[data-team=vipes]{background:#bce83b;color:#131a10}.crest[data-team=peacocks]{background:#127d81;color:white}.crest[data-team=sea-robbers]{background:#124b67;color:white}.crest:has(img){background:#fff}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr) 290px;gap:16px}.wrap{width:calc(100% - 28px)}.wallet{width:245px;flex-basis:245px}.team-name,.featured .team-name{font-size:14px}.featured .crest{width:46px;height:46px;flex-basis:46px}.hero-inner{padding:32px 0}.nav-inner{min-height:65px}.futures-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.layout{grid-template-columns:1fr;padding-top:22px}.sidebar{position:static;max-height:none;overflow:visible}.hero-inner{align-items:stretch;flex-direction:column;gap:18px}.wallet{width:100%;flex-basis:auto;padding:14px 16px}.wallet-num{font-size:31px}.tabs{gap:16px}.tab{font-size:12px}.toolbar-inner{gap:8px}.card{padding:16px}.match,.featured{padding:15px}.duel{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}.club{gap:7px}.crest,.featured .crest{width:42px;height:42px;flex-basis:42px}.team-name,.featured .team-name{font-size:13px}.market-btn{padding:9px;font-size:12px}.market-btn strong,.future-rate{font-size:15px}.brand b{font-size:10px}.brand img{width:50px}.home-link{font-size:11px}.footer .wrap{flex-direction:column}.futures-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.futures-grid{grid-template-columns:1fr}.market-grid{gap:6px}.market-btn{padding:8px;font-size:11px}.market-btn strong{font-size:14px}.team-name,.featured .team-name{font-size:12px}.crest,.featured .crest{width:35px;height:35px;flex-basis:35px}.card h2,.schedule-head h2{font-size:24px}.nav-inner{gap:8px}.brand{gap:6px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="brand"><img src="swl-logo.png" alt="SWL" onerror="this.hidden=true">Sandlot Wiffle Ball League</div><a href="index.html">League home</a></div></header>
-<main class="wrap">
-<section class="hero"><h1>SWL Pick'em</h1><p>Predict the results of the 2027 three-game series and manage your virtual points. No real money, purchases, or cash redemption.</p></section>
-<section id="login" class="card">
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="index.html"><img src="swl-logo.png" alt="SWL" onerror="this.hidden=true"><div><b>SANDLOT WIFFLE BALL LEAGUE</b><small>EST. 2022</small></div></a><a class="home-link" href="index.html">← League home</a></div></header>
+<section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">2027 season · Fan predictions</div><h1>SWL <span>PICK'EM.</span></h1><p>Make your picks, follow the games and compete for the top spot on the league leaderboard. All points are virtual, just for fun.</p></div><div class="wallet"><div class="wallet-label">Your virtual balance</div><div class="wallet-num"><span id="heroBalance">—</span> <small>PTS</small></div><div id="heroCredit" class="wallet-foot">Sign in to receive your starting points.</div><button class="wallet-link" id="heroAccount" type="button">Sign in with Google →</button></div></div></section>
+<nav class="toolbar"><div class="wrap toolbar-inner"><div class="tabs" aria-label="Pick'em sections"><button type="button" class="tab active" data-view="series" aria-pressed="true">Series predictions</button><button type="button" class="tab" data-view="futures" aria-pressed="false">Season futures</button><button type="button" class="tab" data-view="history" aria-pressed="false">My picks</button><button type="button" class="tab" data-view="leaderboard" aria-pressed="false">Leaderboard</button></div><button class="secondary" id="viewSlip" type="button">Slip (0)</button></div></nav>
+<main class="wrap layout"><div class="content">
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div id="view-series"><section class="schedule" id="matchupsSection">
+<div class="row schedule-head"><div><h2>2027 Series</h2><p id="scheduleCount" class="small">Loading series…</p></div><button id="refreshSchedule" type="button" class="secondary">Refresh schedule</button></div>
+<div class="filters"><label>Team<select id="teamFilter"><option value="all">All teams</option></select></label><label>Series<select id="seriesFilter"><option value="all">All series</option><option value="upcoming">Upcoming</option><option value="locked">Locked / other</option></select></label></div>
+<p id="scheduleStatus" role="status" class="small"></p>
+<div id="matchups" class="matches"></div><button id="more" type="button" class="secondary" hidden>Show more series</button>
+</section></div>
+<div id="view-futures" hidden><section class="card" id="futures"><div class="row"><div><h2>2027 Season Futures</h2><p class="small">Long-term predictions using virtual points.</p></div><button id="refreshFutures" type="button" class="secondary">Refresh</button></div>
+<label for="futureMarket">Prediction market</label><select id="futureMarket"><option value="champion">Championship winner</option><option value="best_record">Best regular-season record</option><option value="playoffs">Qualify for playoffs</option><option value="finalist">Reach the championship</option><option value="total_wins">Regular-season total wins</option></select>
+<p id="futuresStatus" class="small" role="status">Loading season futures…</p><div id="futuresOptions"></div></section></div>
+<div id="view-history" hidden><section class="card" id="historyGuest"><h2>My predictions</h2><p>Sign in to view your prediction history.</p><button type="button" id="historySignIn">Sign in</button></section><section id="historyPanel" class="card" hidden><div class="row"><h2>My predictions</h2><button type="button" class="secondary" id="refreshHistory">Refresh</button></div><div id="predictionHistory" aria-live="polite"></div></section></div>
+<div id="view-leaderboard" hidden><section id="leaderboard" class="card"><div class="row"><h2>SWL Pick’em Leaderboard</h2><button id="refreshLeaderboard" type="button" class="secondary">Refresh</button></div><p class="small">Ranked by available points plus points committed to pending predictions, at their original value.</p><p id="leaderStatus" role="status" class="small">Loading leaderboard…</p><div class="leader-scroll"><table class="leader-table"><thead><tr><th>Rank</th><th>Player</th><th class="point-cell">Available</th><th class="point-cell">Pending</th><th class="point-cell">Total</th></tr></thead><tbody id="leaderRows"></tbody></table></div></section></div>
+</div><aside class="sidebar">
+<section class="panel" id="slipPanel"><div class="panel-head"><h3>Prediction Slip</h3><small id="slipCount">0 selections</small></div><div class="panel-body"><div class="empty" id="slipEmpty"><span class="empty-icon" aria-hidden="true">＋</span><b>Your slip is empty</b>Select a multiplier from a series or season future to get started.</div><div id="pickDialog" hidden><form id="pickForm"><h3 id="pickTitle">Make a prediction</h3><p id="pickMatch" class="small"></p><label for="stake">Virtual points to use</label><input id="stake" type="number" min="1" step="1" required><p id="available" class="small"></p><div class="return"><span>Potential return<small>Includes points used</small></span><strong id="potential">0</strong></div><p id="pickMessage" role="status" aria-live="polite"></p><div class="actions"><button type="submit" id="confirmPick">Confirm prediction</button><button type="button" id="cancelPick" class="secondary">Cancel</button></div></form></div></div></section>
+<section class="panel" id="accountPanel"><div class="panel-head"><h3>Your account</h3></div><div class="panel-body"><section id="login" class="card">
 <h2>Sign in to your account</h2><p>Use your Google account. Your first sign-in creates your account and awards 1,000 virtual points.</p>
 <div id="googleButton" aria-label="Google sign-in"></div><button id="retry" class="secondary" type="button" hidden>Restart sign-in</button>
 <p class="small">Registration is open to Google accounts. Choose a display name; it appears on the public leaderboard. We store your Google account identifier, display name, points, predictions and temporary login sessions. We do not store your Google password or email address.</p>
-</section>
-<section id="account" class="card" hidden>
+</section><section id="account" class="card" hidden>
 <div class="row"><div><h2 id="welcome">Your account</h2><div class="balance-label">Available virtual points</div><div class="balance" id="balance">—</div></div><button type="button" id="logout" class="secondary">Sign out</button></div>
 <hr class="divider">
 <form id="profile"><label for="name">Leaderboard display name</label><input id="name" required maxlength="32" autocomplete="off" placeholder="Choose a display name"><div class="actions"><button id="save" type="submit">Save name</button><button id="refresh" class="secondary" type="button">Refresh points</button></div></form>
 <p class="small" id="creditNote">Monthly credits: +1,000 points on the first of each month, starting May 1, 2027.</p>
-</section>
-<p class="status" id="status" role="status" aria-live="polite"></p>
-<nav class="section-nav" aria-label="Pick’em sections"><a href="#futures">Season futures</a><a href="#matchupsSection">Series predictions</a><a href="#leaderboard">Leaderboard</a></nav>
-<section class="card" id="futures"><div class="row"><div><h2>2027 Season Futures</h2><p class="small">Long-term predictions using virtual points.</p></div><button id="refreshFutures" type="button" class="secondary">Refresh</button></div>
-<label for="futureMarket">Prediction market</label><select id="futureMarket"><option value="champion">Championship winner</option><option value="best_record">Best regular-season record</option><option value="playoffs">Qualify for playoffs</option><option value="finalist">Reach the championship</option><option value="total_wins">Regular-season total wins</option></select>
-<p id="futuresStatus" class="small" role="status">Loading season futures…</p><div id="futuresOptions"></div></section>
-<section class="schedule" id="matchupsSection">
-<div class="row schedule-head"><div><h2>2027 Matchups</h2><p id="scheduleCount" class="small">Loading series…</p></div><button id="refreshSchedule" type="button" class="secondary">Refresh schedule</button></div>
-<div class="filters"><label>Team<select id="teamFilter"><option value="all">All teams</option></select></label><label>Series<select id="seriesFilter"><option value="all">All series</option><option value="upcoming">Upcoming</option><option value="locked">Locked / other</option></select></label></div>
-<p id="scheduleStatus" role="status" class="small"></p>
-<div id="matchups" class="matches"></div><button id="more" type="button" class="secondary" hidden>Show more series</button>
-</section>
-<section id="leaderboard" class="card"><div class="row"><h2>SWL Pick’em Leaderboard</h2><button id="refreshLeaderboard" type="button" class="secondary">Refresh</button></div><p class="small">Ranked by available points plus points committed to pending predictions, at their original value.</p><p id="leaderStatus" role="status" class="small">Loading leaderboard…</p><div class="leader-scroll"><table class="leader-table"><thead><tr><th>Rank</th><th>Player</th><th class="point-cell">Available</th><th class="point-cell">Pending</th><th class="point-cell">Total</th></tr></thead><tbody id="leaderRows"></tbody></table></div></section>
-<section id="historyPanel" class="card" hidden><div class="row"><h2>My predictions</h2><button type="button" class="secondary" id="refreshHistory">Refresh</button></div><div id="predictionHistory" aria-live="polite"></div></section>
-<dialog id="pickDialog"><form id="pickForm"><h2 id="pickTitle">Make a prediction</h2><p id="pickMatch" class="small"></p><label for="stake">Virtual points to use</label><input id="stake" type="number" min="1" step="1" required><p id="available" class="small"></p><p>Potential return: <strong id="potential">0</strong> points (includes points used)</p><p id="pickMessage" role="status" aria-live="polite"></p><div class="actions"><button type="submit" id="confirmPick">Confirm prediction</button><button type="button" id="cancelPick" class="secondary">Cancel</button></div></form></dialog>
-</main><footer class="wrap">© Sandlot Wiffle Ball League · Free virtual points only</footer>
+</section></div></section>
+<section class="panel"><div class="panel-head"><h3>Top Predictors</h3><small>2027 season</small></div><div class="panel-body"><div id="topRanks" class="small">Loading leaderboard…</div><button class="secondary full" type="button" id="fullLeaderboard">View full leaderboard</button></div></section>
+<div class="notice"><strong>Just for fun.</strong> Free virtual points only. No real money, purchases or cash redemption. Monthly credits start May 1, 2027.</div>
+</aside></main><footer class="footer"><div class="wrap"><span>© Sandlot Wiffle Ball League · Est. 2022</span><span>Free virtual points only</span></div></footer>
 <script>
 'use strict';
 const CLIENT_ID='996244461432-vlrc9b4h47env2e3il0gg9vgep8jmtec.apps.googleusercontent.com';
@@ -65,8 +68,8 @@ async function api(path,method='GET',data,authenticated=false){
   if(!response.ok||!result.ok){const e=new Error(result.error||'Request failed.');e.status=response.status;throw e}
   return result;
 }
-function showAccount(a){currentBalance=Number(a.balance);$('historyPanel').hidden=false;loadHistory();loadLeaderboard();clearTimeout(challengeTimer);$('login').hidden=true;$('account').hidden=false;$('welcome').textContent='Welcome, '+a.displayName;$('name').value=a.displayName;$('balance').textContent=Number(a.balance).toLocaleString('en-US');$('creditNote').textContent='Next monthly +1,000 points: '+(a.nextCreditDate||'first of the next month')+' (Central Time).';message('Signed in.','success')}
-function showLogin(){currentBalance=0;$('historyPanel').hidden=true;$('predictionHistory').replaceChildren(); $('account').hidden=true;$('login').hidden=false;$('googleButton').replaceChildren();$('retry').hidden=true; }
+function showAccount(a){currentBalance=Number(a.balance);$('historyPanel').hidden=false;loadHistory();loadLeaderboard();clearTimeout(challengeTimer);$('login').hidden=true;$('account').hidden=false;$('welcome').textContent='Welcome, '+a.displayName;$('name').value=a.displayName;$('balance').textContent=Number(a.balance).toLocaleString('en-US');$('creditNote').textContent='Next monthly +1,000 points: '+(a.nextCreditDate||'first of the next month')+' (Central Time).';$('heroBalance').textContent=$('balance').textContent;$('heroCredit').textContent='Next +1,000: '+(a.nextCreditDate||'first of the next month');$('heroAccount').textContent='Manage account →';$('historyGuest').hidden=true;message('Signed in.','success')}
+function showLogin(){currentBalance=0;pickDraft=null;hideSlip();$('heroBalance').textContent='—';$('heroCredit').textContent='Sign in to receive your starting points.';$('heroAccount').textContent='Sign in with Google →';$('historyGuest').hidden=false;$('historyPanel').hidden=true;$('predictionHistory').replaceChildren(); $('account').hidden=true;$('login').hidden=false;$('googleButton').replaceChildren();$('retry').hidden=true; }
 let googleLoad;
 function loadGoogle(){
   if(window.google?.accounts?.id)return Promise.resolve();
@@ -127,7 +130,7 @@ const dateLabel=date=>new Intl.DateTimeFormat('en-US',{weekday:'short',month:'sh
 function element(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
 function club(id,name){
   const node=element('div','club');
-  const tile=element('div','crest');
+  const tile=element('div','crest');tile.dataset.team=id;
   const fallback=element('span','crest-fallback',name.split(/\s+/).map(x=>x[0]).join('').slice(0,3));
   tile.append(fallback);
   if(LOGOS[id]){
@@ -141,8 +144,8 @@ function lockLabel(s){
   if(s.locked)return 'Locked';
   return 'Scheduled';
 }
-function card(s){
-  const item=element('article','match');
+function card(s,featured=false){
+  const item=element('article','match'+(featured?' featured':''));
   const head=element('div','match-head');
   head.append(element('span','match-date',dateLabel(s.startDate)+(s.endDate!==s.startDate?' – '+dateLabel(s.endDate):'')+' · '+s.gameCount+' games'),element('span','match-state '+(s.locked?'closed':''),lockLabel(s)));
   const duel=element('div','duel');duel.append(club(s.teamIds[0],s.teamNames[0]),element('span','versus','VS'),club(s.teamIds[1],s.teamNames[1]));
@@ -161,7 +164,8 @@ function renderSchedule(){
   const team=$('teamFilter').value,mode=$('seriesFilter').value;
   const filtered=live.series.filter(s=>(team==='all'||s.teamIds.includes(team))&&(mode==='all'||(mode==='upcoming'?s.status==='Scheduled'&&!s.locked:s.locked)));
   $('scheduleCount').textContent=filtered.length+' series · '+live.gameCount+' total scheduled games';
-  for(const s of filtered.slice(0,visible))list.append(card(s));
+  const featured=filtered.find(s=>s.status==='Scheduled'&&!s.locked);
+  for(const s of filtered.slice(0,visible))list.append(card(s,s===featured));syncSelection();
   if(!filtered.length)list.append(element('p','small','No series match this filter.'));
   $('more').hidden=filtered.length<=visible;
 }
@@ -193,7 +197,7 @@ function marketButtons(s){
       const name=s.teamNames[s.teamIds.indexOf(m.teamId)];
       const b=element('button','market-btn');b.type='button';
       b.append(element('span','',name+(m.market==='exact'?' '+m.exactWins+'–'+(3-m.exactWins):'')),element('strong','',(m.rateX100/100).toFixed(2)+'×'));
-      b.addEventListener('click',()=>openPick(s,m));grid.append(b);
+      b.dataset.pickKey=seriesKey(s,m);b.addEventListener('click',()=>openPick(s,m));grid.append(b);
     }
     parent.append(grid);
   };
@@ -206,14 +210,15 @@ function marketButtons(s){
   return box;
 }
 function openPick(s,m){
-  if(!session||$('account').hidden){message('Sign in with Google to make a prediction.','error');$('login').scrollIntoView({behavior:'smooth'});return;}
-  if(pickDraft&&pickDraft.attempted){$('pickDialog').showModal();return;}
+  if(submitting)return;
+  if(!session||$('account').hidden){message('Sign in with Google to make a prediction.','error');$('accountPanel').scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+  if(pickDraft&&pickDraft.attempted){showSlip();return;}
   pickDraft={s,m,requestId:crypto.randomUUID(),attempted:false};
   $('pickTitle').textContent=s.teamNames[s.teamIds.indexOf(m.teamId)]+(m.market==='exact'?' to win '+m.exactWins+'–'+(3-m.exactWins):' to win the series');
   $('pickMatch').textContent=s.teamNames.join(' vs ')+' · '+(m.rateX100/100).toFixed(2)+'×';
   $('stake').value='';$('stake').disabled=false;$('stake').max=Math.min(currentBalance,1e9);
   $('pickMessage').textContent='';$('confirmPick').disabled=currentBalance<1;$('cancelPick').disabled=false;
-  showReturn();$('pickDialog').showModal();
+  showReturn();showSlip();
 }
 function showReturn(){
   const n=Number($('stake').value);
@@ -221,8 +226,8 @@ function showReturn(){
   $('available').textContent=currentBalance.toLocaleString('en-US')+' points available';
 }
 $('stake').addEventListener('input',showReturn);
-$('cancelPick').addEventListener('click',()=>{if(!submitting){if(pickDraft?.attempted&&!confirm('Submission may have been saved. Close and check My Predictions before submitting another?'))return;pickDraft=null;$('pickDialog').close();loadHistory();}});
-$('pickDialog').addEventListener('cancel',e=>{e.preventDefault();$('cancelPick').click()});
+$('cancelPick').addEventListener('click',()=>{if(!submitting){if(pickDraft?.attempted&&!confirm('Submission may have been saved. Close and check My Predictions before submitting another?'))return;pickDraft=null;hideSlip();loadHistory();}});
+
 $('pickForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!pickDraft||submitting)return;
   const d=pickDraft,stake=d.stake??Number($('stake').value);
@@ -233,11 +238,11 @@ $('pickForm').addEventListener('submit',async e=>{
     const r=d.future
       ?await api('/api/futures','POST',{requestId:d.requestId,market:d.m.market,teamId:d.m.teamId,selection:d.m.selection,lineX2:d.m.lineX2,stake,rateX100:d.m.rateX100,quoteKey:d.m.quoteKey},true)
       :await api('/api/predictions','POST',{requestId:d.requestId,seriesId:d.s.id,market:d.m.market,teamId:d.m.teamId,exactWins:d.m.exactWins,stake,rateX100:d.m.rateX100,quoteKey:d.s.quoteKey},true);
-    pickDraft=null;$('pickDialog').close();showAccount(r.account);message('Prediction submitted.','success');loadSchedule();loadFutures();
+    pickDraft=null;hideSlip();showAccount(r.account);message('Prediction submitted.','success');loadSchedule();loadFutures();
   }catch(err){
     $('pickMessage').textContent=err.message;
-    if(err.status===400||err.status===409){d.attempted=false;pickDraft=null;$('pickDialog').close();message(err.message,'error');loadSchedule();loadFutures();loadHistory();}
-    else if(err.status===401){pickDraft=null;$('pickDialog').close();saveSession('');startLogin();}
+    if(err.status===400||err.status===409){d.attempted=false;pickDraft=null;hideSlip();message(err.message,'error');$('status').scrollIntoView({block:'nearest'});loadSchedule();loadFutures();loadHistory();}
+    else if(err.status===401){pickDraft=null;hideSlip();saveSession('');startLogin();}
     else{$('pickMessage').textContent+=' Retry the same prediction to safely check whether it was saved.';}
   }finally{submitting=false;$('confirmPick').disabled=false;$('cancelPick').disabled=false;}
 });
@@ -275,9 +280,9 @@ function renderFutures(){
     const info=element('div','future-caption');info.append(team);
     if(o.market==='total_wins')info.append(element('span','small',(o.selection==='over'?'Over ':'Under ')+(o.lineX2/2)+' wins'));
     b.append(info,element('strong','future-rate',(o.rateX100/100).toFixed(2)+'×'));
-    b.addEventListener('click',()=>openFuture(o,market.label));grid.append(b);
+    b.dataset.pickKey=futureKey(o);b.addEventListener('click',()=>openFuture(o,market.label));grid.append(b);
   }
-  root.append(grid);
+  root.append(grid);syncSelection();
 }
 async function loadFutures(){
   if(futuresBusy)return;futuresBusy=true;$('refreshFutures').disabled=true;
@@ -289,31 +294,59 @@ async function loadFutures(){
   finally{futuresBusy=false;$('refreshFutures').disabled=false}
 }
 function openFuture(o,label){
-  if(!session||$('account').hidden){message('Sign in with Google to make a prediction.','error');$('login').scrollIntoView({behavior:'smooth'});return}
-  if(pickDraft&&pickDraft.attempted){$('pickDialog').showModal();return}
+  if(submitting)return;
+  if(!session||$('account').hidden){message('Sign in with Google to make a prediction.','error');$('accountPanel').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(pickDraft&&pickDraft.attempted){showSlip();return}
   pickDraft={future:true,m:o,requestId:crypto.randomUUID(),attempted:false};
   $('pickTitle').textContent=futureTitle(o);$('pickMatch').textContent=label+' · '+(o.rateX100/100).toFixed(2)+'×';
   $('stake').value='';$('stake').disabled=false;$('stake').max=Math.min(currentBalance,1e9);
   $('pickMessage').textContent='';$('confirmPick').disabled=currentBalance<1;$('cancelPick').disabled=false;
-  showReturn();$('pickDialog').showModal();
+  showReturn();showSlip();
 }
 function number(n){return Number(n).toLocaleString('en-US')}
 async function loadLeaderboard(){
   if(leaderBusy)return;leaderBusy=true;$('refreshLeaderboard').disabled=true;
   try{
-    const r=await api('/api/leaderboard');const tbody=$('leaderRows');tbody.replaceChildren();
+    const r=await api('/api/leaderboard');const tbody=$('leaderRows');tbody.replaceChildren();const top=$('topRanks');top.replaceChildren();for(const p of r.entries.slice(0,5)){const row=element('div','rankrow');row.append(element('span','rank',String(p.rank)),element('span','avatar',p.name.slice(0,2).toUpperCase()),element('strong','',p.name),element('b','',number(p.points)));top.append(row)}if(!r.entries.length)top.textContent='No players have joined yet.';
     for(const player of r.entries){
       const row=element('tr');
       row.append(element('td','leader-rank',String(player.rank)),element('td','leader-name',player.name),element('td','point-cell',number(player.available)),element('td','point-cell',number(player.pending)),element('td','leader-total point-cell',number(player.points)));
       tbody.append(row);
     }
     $('leaderStatus').textContent=r.entries.length?'Showing up to 100 players. Tied totals share a rank.':'No players have joined yet.';
-  }catch(e){$('leaderRows').replaceChildren();$('leaderStatus').textContent=e.message}
+  }catch(e){$('leaderRows').replaceChildren();$('leaderStatus').textContent=e.message;$('topRanks').textContent=e.message}
   finally{leaderBusy=false;$('refreshLeaderboard').disabled=false}
 }
 $('futureMarket').addEventListener('change',renderFutures);
 $('refreshFutures').addEventListener('click',loadFutures);
 $('refreshLeaderboard').addEventListener('click',loadLeaderboard);
+
+
+function switchView(view){
+  for(const tab of document.querySelectorAll('[data-view]')){
+    const active=tab.dataset.view===view;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));
+    $('view-'+tab.dataset.view).hidden=!active;
+  }
+}
+for(const tab of document.querySelectorAll('[data-view]'))tab.addEventListener('click',()=>switchView(tab.dataset.view));
+$('fullLeaderboard').addEventListener('click',()=>{switchView('leaderboard');$('view-leaderboard').scrollIntoView({behavior:'smooth',block:'start'})});
+function scrollAccount(){$('accountPanel').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('heroAccount').addEventListener('click',scrollAccount);
+$('historySignIn').addEventListener('click',scrollAccount);
+$('viewSlip').addEventListener('click',()=> $('slipPanel').scrollIntoView({behavior:'smooth',block:'nearest'}));
+function seriesKey(s,m){return JSON.stringify(['series',s.id,m.market,m.teamId,m.exactWins])}
+function futureKey(o){return JSON.stringify(['future',o.market,o.teamId,o.selection,o.lineX2])}
+function syncSelection(){
+  const key=pickDraft?(pickDraft.future?futureKey(pickDraft.m):seriesKey(pickDraft.s,pickDraft.m)):null;
+  for(const b of document.querySelectorAll('[data-pick-key]')){const active=b.dataset.pickKey===key;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))}
+}
+function showSlip(){
+  $('pickDialog').hidden=false;$('slipEmpty').hidden=true;$('slipCount').textContent='1 selection';$('viewSlip').textContent='Slip (1)';syncSelection();
+  $('slipPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hideSlip(){
+  $('pickDialog').hidden=true;$('slipEmpty').hidden=false;$('slipCount').textContent='0 selections';$('viewSlip').textContent='Slip (0)';syncSelection();
+}
 
 if(['https://sandlotwiffleballleague.com','https://www.sandlotwiffleballleague.com'].includes(location.origin)){
   loadSchedule();loadFutures();loadLeaderboard();
