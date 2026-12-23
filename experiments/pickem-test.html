@@ -25,6 +25,13 @@
 .community-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#d8dce3;margin:5px 0}
 .community-a{background:#d93744;height:100%}.community-b{background:#3267a8;height:100%}
 .community-empty{font-size:11px;color:var(--muted);margin:5px 0 0}
+/* Keep display-name feedback beside the form control that triggered it. */
+.profile-feedback{font-size:12px;line-height:1.45;font-weight:700;overflow-wrap:anywhere;margin:0}
+.profile-feedback:not(:empty){margin:7px 0 4px}
+.profile-feedback.error{color:#a61e2d;background:#fff1f2;border:1px solid #f2c4ca;border-radius:8px;padding:8px 10px}
+.profile-feedback.success{color:#176342;background:#edf8f0;border:1px solid #bde5c9;border-radius:8px;padding:8px 10px}
+.profile-feedback.pending{color:var(--muted)}
+#profile input[aria-invalid="true"]{border-color:#b4232d;box-shadow:0 0 0 2px #b4232d18}
 </style>
 </head>
 <body>
@@ -53,7 +60,7 @@
 </section><section id="account" class="card" hidden>
 <div class="row"><div><h2 id="welcome">Your account</h2><div class="balance-label">Available virtual points</div><div class="balance" id="balance">—</div></div><button type="button" id="logout" class="secondary">Sign out</button></div>
 <hr class="divider">
-<form id="profile"><label for="name">Leaderboard display name</label><input id="name" required maxlength="32" autocomplete="off" placeholder="Choose a display name"><div class="actions"><button id="save" type="submit">Save name</button><button id="refresh" class="secondary" type="button">Refresh points</button></div></form>
+<form id="profile"><label for="name">Leaderboard display name</label><input id="name" required maxlength="32" autocomplete="off" placeholder="Choose a display name" aria-describedby="profileFeedback"><p id="profileFeedback" class="profile-feedback" role="status" aria-live="polite" aria-atomic="true"></p><div class="actions"><button id="save" type="submit">Save name</button><button id="refresh" class="secondary" type="button">Refresh points</button></div></form>
 <p class="small" id="creditNote">Monthly credits: +1,000 points on the first of each month, starting May 1, 2027.</p>
 </section></div></section>
 <section class="panel"><div class="panel-head"><h3>Top Predictors</h3><small>2027 season</small></div><div class="panel-body"><div id="topRanks" class="small">Loading leaderboard…</div><button class="secondary full" type="button" id="fullLeaderboard">View full leaderboard</button></div></section>
@@ -79,7 +86,7 @@ async function api(path,method='GET',data,authenticated=false){
   return result;
 }
 function showAccount(a){currentBalance=Number(a.balance);$('historyPanel').hidden=false;loadHistory();loadLeaderboard();clearTimeout(challengeTimer);$('login').hidden=true;$('account').hidden=false;$('welcome').textContent='Welcome, '+a.displayName;$('name').value=a.displayName;$('balance').textContent=Number(a.balance).toLocaleString('en-US');$('creditNote').textContent='Next monthly +1,000 points: '+(a.nextCreditDate||'first of the next month')+' (Central Time).';$('heroBalance').textContent=$('balance').textContent;$('heroCredit').textContent='Next +1,000: '+(a.nextCreditDate||'first of the next month');$('heroAccount').textContent='Manage account →';$('historyGuest').hidden=true;message('Signed in.','success');if(pickDraft)showReturn()}
-function showLogin(){currentBalance=0;pickDraft=null;hideSlip();$('heroBalance').textContent='—';$('heroCredit').textContent='Sign in to receive your starting points.';$('heroAccount').textContent='Sign in with Google →';$('historyGuest').hidden=false;$('historyPanel').hidden=true;$('predictionHistory').replaceChildren(); $('account').hidden=true;$('login').hidden=false;$('googleButton').replaceChildren();$('retry').hidden=true; }
+function showLogin(){profileFeedback();currentBalance=0;pickDraft=null;hideSlip();$('heroBalance').textContent='—';$('heroCredit').textContent='Sign in to receive your starting points.';$('heroAccount').textContent='Sign in with Google →';$('historyGuest').hidden=false;$('historyPanel').hidden=true;$('predictionHistory').replaceChildren(); $('account').hidden=true;$('login').hidden=false;$('googleButton').replaceChildren();$('retry').hidden=true; }
 let googleLoad;
 function loadGoogle(){
   if(window.google?.accounts?.id)return Promise.resolve();
@@ -115,11 +122,26 @@ async function refreshAccount(){
   catch(error){if(error.status===401){saveSession('');await startLogin()}else{message(error.message,'error')}}
 }
 $('refresh').addEventListener('click',refreshAccount);
+function profileFeedback(text='',kind='',invalid=false){
+  const feedback=$('profileFeedback');
+  feedback.className='profile-feedback'+(kind?' '+kind:'');
+  feedback.textContent=text;
+  if(invalid)$('name').setAttribute('aria-invalid','true');
+  else $('name').removeAttribute('aria-invalid');
+}
+$('name').addEventListener('input',()=>profileFeedback());
 $('profile').addEventListener('submit',async e=>{
-  e.preventDefault();if(submitting)return;$('save').disabled=true;
-  try{const result=await api('/api/profile','POST',{displayName:$('name').value},true);showAccount(result.account);message('Display name saved.','success')}
-  catch(error){if(error.status===401){saveSession('');await startLogin()}else message(error.message,'error')}
-  finally{$('save').disabled=false}
+  e.preventDefault();if(submitting||$('save').disabled)return;
+  $('save').disabled=true;$('name').readOnly=true;
+  profileFeedback('Saving username…','pending');
+  try{
+    const result=await api('/api/profile','POST',{displayName:$('name').value},true);
+    showAccount(result.account);
+    profileFeedback('Username saved.','success');
+  }catch(error){
+    if(error.status===401){profileFeedback();saveSession('');await startLogin()}
+    else{profileFeedback(error.message||'Unable to save username. Please try again.','error',error.status===400||error.status===409)}
+  }finally{$('save').disabled=false;$('name').readOnly=false}
 });
 $('logout').addEventListener('click',async()=>{
   if(submitting)return;if(pickDraft?.attempted&&!confirm('A prediction submission may be pending. Sign out anyway?'))return;
