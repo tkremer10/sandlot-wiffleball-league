@@ -12,7 +12,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/swl-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SWL">
+<script src="/swl-app.js" defer></script>
 <title>Sandlot Wiffle Ball League | Official Site</title>
 <meta name="description" content="Official home of the Sandlot Wiffle Ball League: teams, standings, schedules, stats, news, playoffs, history, and sponsors.">
 <style>
@@ -134,6 +138,11 @@ section{padding:76px 0}.section-head{display:flex;align-items:end;justify-conten
 @media(max-width:1050px){.mobile-register-bar{display:block;padding:0 0 10px}.mobile-register-bar a{display:block;text-align:center;padding:10px 14px;background:var(--red);color:#fff;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.04em}}
 @media(max-width:900px){.navlinks .mobile-register-link{display:block;color:#fff;font-weight:800}.navlinks{max-height:calc(100dvh - 130px);overflow-y:auto}html{scroll-padding-top:135px}}
 @media(min-width:901px) and (max-width:1050px){html{scroll-padding-top:135px}}
+/* SWL app installation */
+#install-swl-app{background:transparent;color:#fff;border-color:#ffffff45}
+#install-swl-app:hover,#install-swl-app:focus-visible{background:#fff;color:#101827}
+#install-swl-app[hidden],#swl-install-instructions[hidden]{display:none!important}
+.hero #swl-install-instructions{margin:14px 0 0;font-size:13px;color:#d4d9e2;line-height:1.6}
 </style>
 </head>
 <body>
@@ -146,7 +155,7 @@ section{padding:76px 0}.section-head{display:flex;align-items:end;justify-conten
 </div><div class="wrap mobile-register-bar"><a href="registration.html">REGISTER FOR 2027 ↗</a></div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-inner">
-<div><div class="eyebrow">The official home of the SWL</div><h1>SMALL FIELD.<br><em>BIG LEAGUE</em><br>ENERGY.</h1><p>Built on big swings, fierce rivalries, and a love for the game. Follow the Sandlot Wiffle Ball League for the latest standings, player stats, postseason drama, and league history.</p><div class="actions"><a class="btn red" href="#standings">VIEW THE STANDINGS ↗</a><a class="btn ghost" href="#teams">MEET THE TEAMS</a><a class="btn ghost" href="registration.html">REGISTER FOR 2027 ↗</a></div></div>
+<div><div class="eyebrow">The official home of the SWL</div><h1>SMALL FIELD.<br><em>BIG LEAGUE</em><br>ENERGY.</h1><p>Built on big swings, fierce rivalries, and a love for the game. Follow the Sandlot Wiffle Ball League for the latest standings, player stats, postseason drama, and league history.</p><div class="actions"><a class="btn red" href="#standings">VIEW THE STANDINGS ↗</a><a class="btn ghost" href="#teams">MEET THE TEAMS</a><a class="btn ghost" href="registration.html">REGISTER FOR 2027 ↗</a><button class="btn ghost" type="button" id="install-swl-app">INSTALL SWL APP</button></div><p id="swl-install-instructions" role="status" aria-live="polite" hidden></p></div>
 <div class="hero-partner-stack">
 <a class="jersey-provider-link" href="https://www.unifungo.com/" target="_blank" rel="noopener noreferrer" aria-label="UNIFUNGO Sports, Official SWL Jersey Provider — visit website">
 <span class="jersey-provider-label">Official SWL Jersey Provider</span>
