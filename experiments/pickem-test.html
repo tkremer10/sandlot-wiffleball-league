@@ -16,6 +16,15 @@
 @media(max-width:700px){.layout{grid-template-columns:1fr;padding-top:22px}.sidebar{position:static;max-height:none;overflow:visible}.hero-inner{align-items:stretch;flex-direction:column;gap:18px}.wallet{width:100%;flex-basis:auto;padding:14px 16px}.wallet-num{font-size:31px}.tabs{gap:16px}.tab{font-size:12px}.toolbar-inner{gap:8px}.card{padding:16px}.match,.featured{padding:15px}.duel{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}.club{gap:7px}.crest,.featured .crest{width:42px;height:42px;flex-basis:42px}.team-name,.featured .team-name{font-size:13px}.market-btn{padding:9px;font-size:12px}.market-btn strong,.future-rate{font-size:15px}.brand b{font-size:10px}.brand img{width:50px}.home-link{font-size:11px}.footer .wrap{flex-direction:column}.futures-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.futures-grid{grid-template-columns:1fr}.market-grid{gap:6px}.market-btn{padding:8px;font-size:11px}.market-btn strong{font-size:14px}.team-name,.featured .team-name{font-size:12px}.crest,.featured .crest{width:35px;height:35px;flex-basis:35px}.card h2,.schedule-head h2{font-size:24px}.nav-inner{gap:8px}.brand{gap:6px}}
 .slip-legs{display:grid;gap:8px;margin:12px 0}.slip-leg{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px}.slip-leg>div{min-width:0;flex:1}.slip-leg strong{display:block;font-size:13px;line-height:1.4}.slip-leg .small{display:block;margin-top:3px}.slip-odds{color:var(--green);font-size:15px;font-weight:900;white-space:nowrap}.slip-remove{background:#f0f2f5;color:var(--ink);padding:3px 8px;font-size:17px;line-height:1.4}.slip-rate{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;border-top:1px solid var(--line);padding:10px 0}.slip-rate strong{font-size:22px;color:var(--green)}.history-legs{margin:8px 0;padding-left:18px;font-size:12px}.history-legs li{margin:4px 0;overflow-wrap:anywhere}.slip-more{width:100%;margin:0 0 12px}.toolbar{position:sticky;top:0;z-index:5}.sidebar{top:78px;max-height:calc(100vh - 94px)}#slipPanel,#matchupsSection,#accountPanel,#status{scroll-margin-top:80px}@media(max-width:700px){.sidebar{max-height:none;position:static}.slip-more{display:block}}
+/* Community pick share — real submitted choices, not model probabilities. */
+.community-picks{margin:12px 0 2px;padding:10px 12px;background:#f5f6f8;border:1px solid var(--line);border-radius:9px}
+.community-head,.community-labels{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}
+.community-head strong{font-size:11px;color:var(--ink)}
+.community-head span{color:var(--muted);text-align:right}
+.community-labels{margin-top:6px;font-size:13px;font-weight:900;color:var(--ink)}
+.community-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#d8dce3;margin:5px 0}
+.community-a{background:#d93744;height:100%}.community-b{background:#3267a8;height:100%}
+.community-empty{font-size:11px;color:var(--muted);margin:5px 0 0}
 </style>
 </head>
 <body>
@@ -147,6 +156,23 @@ function lockLabel(s){
   if(s.locked)return 'Locked';
   return 'Scheduled';
 }
+function communityPicks(s){
+  const c=s.community,box=element('div','community-picks');
+  const head=element('div','community-head');head.append(element('strong','','Community picks'));
+  if(!c||!Number.isSafeInteger(c.total)||c.total<0||!Array.isArray(c.percentages)||c.percentages.length!==2){
+    head.append(element('span','','Unavailable'));box.append(head);return box;
+  }
+  head.append(element('span','',c.total.toLocaleString('en-US')+' '+(c.total===1?'picker':'pickers')));box.append(head);
+  if(!c.total){box.append(element('p','community-empty','No community picks yet. Opening multipliers use team ratings.'));return box;}
+  const [a,b]=c.percentages;
+  if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a+b!==100)return box;
+  const labels=element('div','community-labels');
+  labels.append(element('span','',a+'%'),element('span','',b+'%'));
+  const bar=element('div','community-bar');bar.setAttribute('role','img');
+  bar.setAttribute('aria-label',s.teamNames[0]+' '+a+' percent, '+s.teamNames[1]+' '+b+' percent');
+  for(const [i,p] of [[0,a],[1,b]]){const part=element('div',i===0?'community-a':'community-b');part.style.width=p+'%';bar.append(part);}
+  box.append(labels,bar);return box;
+}
 function card(s,featured=false){
   const item=element('article','match'+(featured?' featured':''));
   const head=element('div','match-head');
@@ -159,7 +185,7 @@ function card(s,featured=false){
     const labels=g.linkVerified&&['Live','Final'].includes(g.status)&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)?(live.teams.find(t=>t.id===g.homeTeamId)?.name||g.homeTeamId)+' '+g.homeScore+' – '+g.awayScore+' '+(live.teams.find(t=>t.id===g.awayTeamId)?.name||g.awayTeamId):g.status==='Scheduled'?(g.locked?'Locked':'Scheduled'):g.status;
     row.append(element('span','','Game '+g.number+' · '+dateLabel(g.date)),element('strong','',labels));detail.append(row);
   }
-  item.append(head,duel,note,marketButtons(s),detail);return item;
+  item.append(head,duel);if(s.gameType==='Regular Season'&&s.gameCount===3)item.append(communityPicks(s));item.append(note,marketButtons(s),detail);return item;
 }
 function renderSchedule(){
   const list=$('matchups');list.replaceChildren();
@@ -183,7 +209,7 @@ async function loadSchedule(){
     $('teamFilter').replaceChildren(new Option('All teams','all'));
     for(const team of [...data.teams].sort((a,b)=>a.name.localeCompare(b.name)))$('teamFilter').add(new Option(team.name,team.id));
     if([...$('teamFilter').options].some(x=>x.value===previous))$('teamFilter').value=previous;
-    $('scheduleStatus').textContent='Official GameCenter schedule · dates in Central Time. Select a series winner or exact result. Combine 2–5 different series for a parlay using free virtual points. Multipliers may change before submission.';
+    $('scheduleStatus').textContent='Official GameCenter schedule · dates in Central Time. Select a series winner or exact result. Combine 2–5 different series for a parlay using free virtual points. Winner multipliers blend team ratings and community picks. Accepted predictions keep their submitted rates.';
     renderSchedule();
   }catch(error){live=null;$('matchups').replaceChildren();$('scheduleCount').textContent='Schedule unavailable';$('more').hidden=true;$('scheduleStatus').textContent=error.message;}
   finally{$('refreshSchedule').disabled=false;}
@@ -394,7 +420,9 @@ function hideSlip(){
 
 if(['https://sandlotwiffleballleague.com','https://www.sandlotwiffleballleague.com'].includes(location.origin)){
   loadSchedule();loadFutures();loadLeaderboard();
-  setInterval(()=>{loadSchedule();loadFutures();loadLeaderboard();if(session&&!submitting)loadHistory()},120000);
+  setInterval(()=>{if(!document.hidden&&!submitting)loadSchedule()},30000);
+  setInterval(()=>{loadFutures();loadLeaderboard();if(session&&!submitting)loadHistory()},120000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!submitting)loadSchedule()});
 }
 </script>
 </body>
