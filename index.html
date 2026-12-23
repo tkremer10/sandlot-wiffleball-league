@@ -197,6 +197,21 @@ html{scroll-padding-top:90px;scroll-behavior:auto}body{background:#f4f5f7;color:
 @media(max-width:720px){.swl-series{grid-template-columns:minmax(0,1fr) auto}}
 @media(max-width:480px){.p-fixture{grid-template-columns:59px minmax(0,1fr) 24px}.swl-sched-mark{width:24px;height:24px;flex-basis:24px}}
 .p-home-standing-icon.team-icon{width:25px;height:25px;min-width:0;max-width:25px;font-size:9px;border-radius:4px;background:transparent;box-shadow:none}.p-home-standing-icon.team-icon img{width:25px;height:25px;object-fit:contain}
+
+/* Playoff-position markers: narrow colored bars, not clinching indicators. */
+.swl-zone-bye{--swl-zone:#087744}
+.swl-zone-playoff{--swl-zone:#43a76a}
+.swl-zone-bubble{--swl-zone:#d69b26}
+.swl-zone-outside{--swl-zone:#d8454d}
+.p-standing-row[class*="swl-zone-"],#liveStandingsRows tr[class*="swl-zone-"]>td:first-child{box-shadow:inset 4px 0 var(--swl-zone)}
+.swl-playoff-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 14px;color:#556176;font-size:11px;line-height:1.4}
+.swl-playoff-legend[hidden]{display:none!important}
+.swl-legend-item{display:inline-flex;align-items:center;gap:6px}
+.swl-legend-item i{display:inline-block;width:5px;height:12px;background:var(--swl-zone);border-radius:2px;flex-shrink:0}
+#swl-home-playoff-legend{border-top:1px solid #edf0f3}
+#swl-full-playoff-legend{padding:12px 4px}
+.swl-playoff-legend .swl-zone-note{flex-basis:100%;color:#64748b}
+.swl-clinch-badge{display:inline-block;vertical-align:middle;margin-left:5px;padding:1px 4px;border-radius:4px;font-size:9px;line-height:1.4;font-weight:900;color:#075e37;background:#e2f4e7;white-space:nowrap}.swl-clinch-badge.swl-clinch-out{color:#a1222d;background:#fce7e9}.swl-legend-item .swl-clinch-badge{margin-left:0}
 </style>
 </head>
 <body>
@@ -210,10 +225,10 @@ html{scroll-padding-top:90px;scroll-behavior:auto}body{background:#f4f5f7;color:
 
 </div><div class="p-section-head"><div><h2>Slate 1</h2><p>April 17–18 · 5 series</p></div><a href="#schedule" class="p-textlink">Full schedule →</a></div><div class="p-home-grid">
 <div class="p-panel"><div class="p-panel-head"><h3 id="swl-home-slate-label">Upcoming series</h3><span>2027</span></div><aside class="swl-schedule-notice swl-schedule-notice-compact" aria-label="Schedule update"><strong>Schedule Update:</strong> The 2027 season schedule, including the proposed opening day, is tentative and subject to change. All dates and game times are subject to final confirmation.</aside><div id="swl-home-slate-fixtures"><div class="p-fixture"><span class="p-fixture-date">Sat, Apr 17<small>3 games</small></span><div class="p-fixture-teams"><div><img src="/assets/logos/sluggers-logo-web.png" alt="Sluggers" class=""><span>Sluggers</span></div><span class="p-vs">vs</span><div><img src="/assets/logos/ice-cold-pitchers-logo.png" alt="Ice Cold Pitchers" class=""><span>Ice Cold Pitchers</span></div></div><span class="p-fixture-time">TBD</span></div><div class="p-fixture"><span class="p-fixture-date">Sat, Apr 17<small>3 games</small></span><div class="p-fixture-teams"><div><img src="/assets/logos/biscuits-logo.png" alt="Biscuits" class=""><span>Biscuits</span></div><span class="p-vs">vs</span><div><img src="/assets/logos/peacocks-logo.png" alt="Peacocks" class=""><span>Peacocks</span></div></div><span class="p-fixture-time">TBD</span></div><div class="p-fixture"><span class="p-fixture-date">Sat, Apr 17<small>3 games</small></span><div class="p-fixture-teams"><div><img src="/assets/logos/brew-crew-logo.png" alt="Brew Crew" class=""><span>Brew Crew</span></div><span class="p-vs">vs</span><div><img src="/assets/logos/hammerheads-logo.png" alt="Hammerheads" class=""><span>Hammerheads</span></div></div><span class="p-fixture-time">TBD</span></div></div><a id="swl-home-slate-link" class="p-panel-link" href="#schedule">View full schedule →</a></div>
-<div class="p-panel" id="swl-home-standings"><div class="p-panel-head"><h3 id="swl-home-standings-title">Final 2026 standings</h3><span id="swl-home-standings-status">Regular season</span></div><div class="p-standing-head"><span>#</span><span></span><span>TEAM</span><span>W</span><span>L</span><span>PCT</span></div><div id="swl-home-standings-rows"><a class="p-standing-row" href="#standings" data-season="2026"><span>1</span><img src="/assets/logos/ice-cold-pitchers-logo.png" alt="Ice Cold Pitchers" class=""><strong>Ice Cold Pitchers</strong><span>12</span><span>3</span><span>.800</span></a><a class="p-standing-row" href="#standings" data-season="2026"><span>2</span><img src="/assets/logos/biscuits-logo.png" alt="Bowling Green Biscuits" class=""><strong>Bowling Green Biscuits</strong><span>11</span><span>4</span><span>.733</span></a><a class="p-standing-row" href="#standings" data-season="2026"><span>3</span><img src="/assets/logos/sluggers-logo-web.png" alt="Southcentral Sluggers" class=""><strong>Southcentral Sluggers</strong><span>9</span><span>6</span><span>.600</span></a><a class="p-standing-row" href="#standings" data-season="2026"><span>4</span><img src="/assets/logos/curveballers-logo.png" alt="Curve Ballers" class=""><strong>Curve Ballers</strong><span>6</span><span>9</span><span>.400</span></a><a class="p-standing-row" href="#standings" data-season="2026"><span>5</span><img src="/assets/logos/brew-crew-logo.png" alt=""><strong>Gold City Brew Crew</strong><span>4</span><span>11</span><span>.267</span></a><a class="p-standing-row" href="#standings" data-season="2026"><span>6</span><img src="/assets/logos/hammerheads-logo.png" alt=""><strong>Hammerheads</strong><span>3</span><span>12</span><span>.200</span></a></div><a id="swl-home-standings-link" class="p-panel-link" href="#standings" data-season="2026">View detailed standings →</a></div>
+<div class="p-panel" id="swl-home-standings"><div class="p-panel-head"><h3 id="swl-home-standings-title">Final 2026 standings</h3><span id="swl-home-standings-status">Regular season</span></div><div class="p-standing-head"><span>#</span><span></span><span>TEAM</span><span>W</span><span>L</span><span>PCT</span></div><div id="swl-home-standings-rows"><a class="p-standing-row swl-zone-playoff" href="#standings" data-season="2026"><span title="Playoff position" aria-label="Rank 1: Playoff position">1</span><img src="/assets/logos/ice-cold-pitchers-logo.png" alt="Ice Cold Pitchers" class=""><strong>Ice Cold Pitchers</strong><span>12</span><span>3</span><span>.800</span></a><a class="p-standing-row swl-zone-playoff" href="#standings" data-season="2026"><span title="Playoff position" aria-label="Rank 2: Playoff position">2</span><img src="/assets/logos/biscuits-logo.png" alt="Bowling Green Biscuits" class=""><strong>Bowling Green Biscuits</strong><span>11</span><span>4</span><span>.733</span></a><a class="p-standing-row swl-zone-playoff" href="#standings" data-season="2026"><span title="Playoff position" aria-label="Rank 3: Playoff position">3</span><img src="/assets/logos/sluggers-logo-web.png" alt="Southcentral Sluggers" class=""><strong>Southcentral Sluggers</strong><span>9</span><span>6</span><span>.600</span></a><a class="p-standing-row swl-zone-playoff" href="#standings" data-season="2026"><span title="Playoff position" aria-label="Rank 4: Playoff position">4</span><img src="/assets/logos/curveballers-logo.png" alt="Curve Ballers" class=""><strong>Curve Ballers</strong><span>6</span><span>9</span><span>.400</span></a><a class="p-standing-row swl-zone-outside" href="#standings" data-season="2026"><span title="Outside playoff positions" aria-label="Rank 5: Outside playoff positions">5</span><img src="/assets/logos/brew-crew-logo.png" alt=""><strong>Gold City Brew Crew</strong><span>4</span><span>11</span><span>.267</span></a><a class="p-standing-row swl-zone-outside" href="#standings" data-season="2026"><span title="Outside playoff positions" aria-label="Rank 6: Outside playoff positions">6</span><img src="/assets/logos/hammerheads-logo.png" alt=""><strong>Hammerheads</strong><span>3</span><span>12</span><span>.200</span></a></div><div id="swl-home-playoff-legend" class="swl-playoff-legend" aria-label="Playoff position key"><span class="swl-legend-item swl-zone-playoff"><i aria-hidden="true"></i>1–4: Playoffs</span><span class="swl-legend-item swl-zone-outside"><i aria-hidden="true"></i>5–6: Outside playoffs</span></div><a id="swl-home-standings-link" class="p-panel-link" href="#standings" data-season="2026">View detailed standings →</a></div>
 </div><div class="p-clubs-head"><h2>Meet the clubs</h2><a href="#teams" class="p-textlink">All 10 teams →</a></div><div class="p-clubs"><a href="#teams" title="Biscuits"><img src="/assets/logos/biscuits-logo.png" alt="Biscuits" class=""><span>Biscuits</span></a><a href="#teams" title="Sluggers"><img src="/assets/logos/sluggers-logo-web.png" alt="Sluggers" class=""><span>Sluggers</span></a><a href="#teams" title="Pitchers"><img src="/assets/logos/ice-cold-pitchers-logo.png" alt="Pitchers" class=""><span>Pitchers</span></a><a href="#teams" title="Brew Crew"><img src="/assets/logos/brew-crew-logo.png" alt="Brew Crew" class=""><span>Brew Crew</span></a><a href="#teams" title="Curve Ballers"><img src="/assets/logos/curveballers-logo.png" alt="Curve Ballers" class=""><span>Curve Ballers</span></a><a href="#teams" title="Hammerheads"><img src="/assets/logos/hammerheads-logo.png" alt="Hammerheads" class=""><span>Hammerheads</span></a><a href="#teams" title="Flamingos"><img src="/assets/logos/flamingos-logo.png" alt="Flamingos" class=""><span>Flamingos</span></a><a href="#teams" title="Vipers"><img src="/assets/logos/vipers-logo.png" alt="Vipers" class=""><span>Vipers</span></a><a href="#teams" title="Sea Robbers"><img src="/assets/logos/searobbers-logo.png" alt="Sea Robbers" class=""><span>Sea Robbers</span></a><a href="#teams" title="Peacocks"><img src="/assets/logos/peacocks-logo.png" alt="Peacocks" class=""><span>Peacocks</span></a></div>
 <div class="p-bottom p-partner-row"><div class="p-sponsor"><span>OFFICIAL JERSEY PROVIDER</span><a href="https://www.unifungo.com/" target="_blank" rel="noopener"><img src="/assets/sponsors/unifungo-logo.jpg" alt="UNIFUNGO Sports" class=""></a><a href="#sponsors" class="p-textlink">League partners →</a></div></div></div></section><section id="standings"><div class="wrap"><div class="section-head"><div><div class="section-kicker">The race</div><h2>League Standings</h2></div><p>Compare the current season and archived league standings.</p></div>
-<div class="panel" style="padding:20px;margin-bottom:22px"><div class="section-head" style="margin-bottom:14px"><div><label for="standingsSeason" style="display:block;font-weight:700;margin-bottom:6px">Season</label><select id="standingsSeason" aria-label="Standings season"><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select><h3 id="standingsTitle" style="margin:12px 0 0;font-size:24px">2027 Regular Season Standings</h3></div><p id="liveStandingsStatus" role="status" aria-live="polite">Loading standings…</p></div><div class="table-scroll"><table><thead><tr><th>#</th><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">PCT</th><th class="num">RF</th><th class="num">RA</th><th class="num">DIFF</th></tr></thead><tbody id="liveStandingsRows"><tr><td colspan="8">Loading…</td></tr></tbody></table></div><div class="table-foot"><span id="standingsFootnote">Only finalized regular-season games count.</span><button type="button" id="refreshStandings" style="width:auto;padding:8px 14px" onclick="swlPublicCachedAt=0;loadLiveStandings()">Refresh</button></div></div>
+<div class="panel" style="padding:20px;margin-bottom:22px"><div class="section-head" style="margin-bottom:14px"><div><label for="standingsSeason" style="display:block;font-weight:700;margin-bottom:6px">Season</label><select id="standingsSeason" aria-label="Standings season"><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select><h3 id="standingsTitle" style="margin:12px 0 0;font-size:24px">2027 Regular Season Standings</h3></div><p id="liveStandingsStatus" role="status" aria-live="polite">Loading standings…</p></div><div class="table-scroll"><table><thead><tr><th>#</th><th>Team</th><th class="num">W</th><th class="num">L</th><th class="num">PCT</th><th class="num">RF</th><th class="num">RA</th><th class="num">DIFF</th></tr></thead><tbody id="liveStandingsRows"><tr><td colspan="8">Loading…</td></tr></tbody></table></div><div id="swl-full-playoff-legend" class="swl-playoff-legend" aria-label="Playoff position key" hidden></div><div class="table-foot"><span id="standingsFootnote">Only finalized regular-season games count.</span><button type="button" id="refreshStandings" style="width:auto;padding:8px 14px" onclick="swlPublicCachedAt=0;loadLiveStandings()">Refresh</button></div></div>
 <div id="standings2026Postseason" class="section-grid" style="display:none"><div class="panel" style="padding:22px"><div class="section-kicker">2026 postseason snapshot</div><h3 style="font-size:21px;letter-spacing:-.04em;margin:7px 0 18px">The road to the title</h3><p><b>Sluggers def. Biscuits, 2–1</b> · Semifinal</p><p><b>Pitchers def. Curve Ballers, 2–0</b> · Semifinal</p><p><b>Sluggers def. Pitchers, 3–2</b> · Championship reverse sweep</p><a class="link" href="#playoffs">VIEW PLAYOFF BRACKET →</a></div></div>
 </div></section>
 
@@ -557,11 +572,60 @@ function standingsTeamPage(name){
   const key=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   return standingsTeamPages[key]||null;
 }
+// These are positions in the standings, not mathematically clinched playoff berths.
+function swlPlayoffZones(season){
+ if(String(season)==='2027')return [
+  {max:2,key:'bye',label:'1–2: First-round bye',description:'First-round bye position'},
+  {max:6,key:'playoff',label:'3–6: Playoffs',description:'Playoff position'},
+  {max:8,key:'bubble',label:'7–8: Outside playoffs',description:'Outside playoff positions (7–8)'},
+  {max:10,key:'outside',label:'9–10: Outside playoffs',description:'Outside playoff positions (9–10)'}];
+ if(String(season)==='2026')return [
+  {max:4,key:'playoff',label:'1–4: Playoffs',description:'Playoff position'},
+  {max:6,key:'outside',label:'5–6: Outside playoffs',description:'Outside playoff positions'}];
+ return [];
+}
+function swlPlayoffZone(season,rank,hasResults){
+ return hasResults?swlPlayoffZones(season).find(z=>rank<=z.max):undefined;
+}
+function swlMarkPlayoffPosition(row,rankCell,season,rank,hasResults){
+ const zone=swlPlayoffZone(season,rank,hasResults);
+ if(!zone)return;
+ row.classList.add('swl-zone-'+zone.key);
+ rankCell.title=zone.description;
+ rankCell.setAttribute('aria-label','Rank '+rank+': '+zone.description);
+}
+function swlRenderPlayoffLegend(id,season,hasResults){
+ const el=document.getElementById(id),zones=swlPlayoffZones(season);
+ el.replaceChildren();el.hidden=!zones.length;
+ if(!zones.length)return;
+ for(const zone of zones){
+  const item=document.createElement('span'),mark=document.createElement('i');
+  item.className='swl-legend-item swl-zone-'+zone.key;
+  mark.setAttribute('aria-hidden','true');item.append(mark,document.createTextNode(zone.label));el.append(item);
+ }
+ if(String(season)==='2027'){
+  const note=document.createElement('span');note.className='swl-zone-note';
+  note.textContent=hasResults?'Color bars show current positions; letter badges show mathematically confirmed outcomes.':'Position markers appear after the first finalized regular-season game.';
+  el.append(note);
+  for(const code of ['Z','Y','X','E']){
+   const item=document.createElement('span');item.className='swl-legend-item';item.append(swlClinchBadge(code),document.createTextNode(SWL_CLINCH_LABELS[code]));el.append(item);
+  }
+ }
+}
+const SWL_CLINCH_LABELS={X:'Clinched playoff berth',Y:'Clinched first-round bye',Z:'Clinched #1 seed',E:'Mathematically eliminated'};
+function swlClinchBadge(code){
+ const badge=document.createElement('span');badge.className='swl-clinch-badge'+(code==='E'?' swl-clinch-out':'');badge.textContent=code;badge.title=SWL_CLINCH_LABELS[code];badge.setAttribute('aria-label',SWL_CLINCH_LABELS[code]);return badge;
+}
+function swlStandingRank(t,i,season){
+ return season==='2027'&&t.rankStart?(t.rankEnd>t.rankStart?'T-'+t.rankStart:String(t.rankStart)):String(i+1);
+}
 function renderStandingsRows(rows){
  const body=document.getElementById('liveStandingsRows');body.replaceChildren();
+ const season=document.getElementById('standingsSeason').value,hasResults=rows.some(t=>Number(t.w)+Number(t.l)>0);
+ swlRenderPlayoffLegend('swl-full-playoff-legend',season,hasResults);
  if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='No standings data for this season yet.';tr.append(td);body.append(tr);return;}
  rows.forEach((t,i)=>{const tr=document.createElement('tr'),played=t.w+t.l,diff=t.rf===null||t.ra===null?null:t.rf-t.ra;
-  [String(i+1).padStart(2,'0'),t.name,t.w,t.l,played?(t.w/played).toFixed(3):'.000',t.rf===null?'—':t.rf,t.ra===null?'—':t.ra,diff===null?'—':(diff>0?'+':'')+diff].forEach((v,j)=>{const td=document.createElement('td');if(j===1){const cell=document.createElement('div');cell.className='teamcell';cell.append(standingsTeamIcon(t.name));const href=standingsTeamPage(t.name);const label=document.createElement(href?'a':'span');label.textContent=standingsEscape(t.name);if(href){label.href=href;label.className='standings-team-link';label.title='View '+t.name+' team roster';}cell.append(label);td.append(cell);}else td.textContent=standingsEscape(v);if(j>=2)td.className='num';tr.append(td)});body.append(tr);
+  [swlStandingRank(t,i,season),t.name,t.w,t.l,played?(t.w/played).toFixed(3):'.000',t.rf===null?'—':t.rf,t.ra===null?'—':t.ra,diff===null?'—':(diff>0?'+':'')+diff].forEach((v,j)=>{const td=document.createElement('td');if(j===1){const cell=document.createElement('div');cell.className='teamcell';cell.append(standingsTeamIcon(t.name));const href=standingsTeamPage(t.name);const label=document.createElement(href?'a':'span');label.textContent=standingsEscape(t.name);if(href){label.href=href;label.className='standings-team-link';label.title='View '+t.name+' team roster';}cell.append(label);if(season==='2027'&&t.clinch)cell.append(swlClinchBadge(t.clinch));td.append(cell);}else td.textContent=standingsEscape(v);if(j>=2)td.className='num';tr.append(td)});if(!(season==='2027'&&t.rankEnd>t.rankStart))swlMarkPlayoffPosition(tr,tr.firstElementChild,season,i+1,hasResults);body.append(tr);
  });
 }
 function sortStandings(rows){return rows.sort((a,b)=>(a.position&&b.position?a.position-b.position:0)||((b.w/(b.w+b.l)||0)-(a.w/(a.w+a.l)||0))||b.w-a.w||((b.rf-b.ra)-(a.rf-a.ra))||b.rf-a.rf||a.name.localeCompare(b.name));}
@@ -570,21 +634,133 @@ function swlStandingsKey(name){
  const key=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  return ({goldcitybrewcrew:'brewcrew',biscuits:'bowlinggreenbiscuits',sluggers:'southcentralsluggers',pitchers:'icecoldpitchers',searobber:'searobbers',flamingo:'flamingos',viper:'vipers',peacock:'peacocks'}[key]||key);
 }
+// 2027: one three-game series per pair, top six advance, top two receive byes.
+// During the season, treat unresolved final-win ties in the team's favor for
+// elimination and against it for clinching. This deliberately avoids false flags.
+function swlMaxFlow(n,edges,source,sink){
+ const g=Array.from({length:n},()=>[]);
+ for(const [u,v,c] of edges){const a={to:v,cap:c,rev:g[v].length},b={to:u,cap:0,rev:g[u].length};g[u].push(a);g[v].push(b)}
+ let total=0;
+ while(true){
+  const level=Array(n).fill(-1),queue=[source];level[source]=0;
+  for(let i=0;i<queue.length;i++)for(const e of g[queue[i]])if(e.cap>0&&level[e.to]<0){level[e.to]=level[queue[i]]+1;queue.push(e.to)}
+  if(level[sink]<0)return total;
+  const ptr=Array(n).fill(0);
+  function send(u,f){if(u===sink)return f;for(;ptr[u]<g[u].length;ptr[u]++){const e=g[u][ptr[u]];if(e.cap<=0||level[e.to]!==level[u]+1)continue;const d=send(e.to,Math.min(f,e.cap));if(d){e.cap-=d;g[e.to][e.rev].cap+=d;return d}}return 0}
+  let f;while((f=send(source,10000)))total+=f;
+ }
+}
+function swlAnySubset(items,k,test,start=0,chosen=[]){
+ if(k===0)return test(chosen);
+ for(let i=start;i<=items.length-k;i++)if(swlAnySubset(items,k-1,test,i+1,[...chosen,items[i]]))return true;
+ return false;
+}
+function swlAssignRemaining(pairGames,opponents,limits,lower){
+ // Each remaining game must award exactly one win. For lower bounds only
+ // the required wins need to be assigned; leftover games may go either way.
+ const n=2+pairGames.length+opponents.length,source=0,sink=n-1;
+ const teamNode=new Map(opponents.map((t,i)=>[t,1+pairGames.length+i]));
+ const edges=[];let total=0;
+ for(let i=0;i<pairGames.length;i++){
+  const [a,b,c]=pairGames[i],node=1+i;total+=c;
+  edges.push([source,node,c],[node,teamNode.get(a),c],[node,teamNode.get(b),c]);
+ }
+ let required=0;
+ for(const t of opponents){
+  const cap=lower?(limits.get(t)||0):(limits.has(t)?limits.get(t):total);
+  if(cap<0)return false;
+  edges.push([teamNode.get(t),sink,cap]);required+=cap;
+ }
+ return swlMaxFlow(n,edges,source,sink)===(lower?required:total);
+}
+function swlRaceStatus(rows,remaining){
+ const n=rows.length,keys=rows.map(t=>t.key),wins=new Map(rows.map(t=>[t.key,t.w]));
+ if(!remaining.length){
+  // All games are finalized; head-to-head and run differential determine rank.
+  // An exact unresolved tie must never be treated as a confirmed seed.
+  for(const t of rows){
+   const lo=t.rankStart,hi=t.rankEnd;
+   t.clinch=hi===1?'Z':hi<=2?'Y':hi<=6?'X':lo>6?'E':'';
+  }
+  return;
+ }
+ for(const t of rows){
+  const target=t.key,others=keys.filter(k=>k!==target),pairGames=[],worst=new Map(wins),bestWins=t.w;
+  let targetRemaining=0;
+  for(const [a,b,c] of remaining){
+   if(a===target||b===target){targetRemaining+=c;const other=a===target?b:a;worst.set(other,worst.get(other)+c)}
+   else pairGames.push([a,b,c]);
+  }
+  const available=new Map(others.map(k=>[k,0]));
+  for(const [a,b,c] of pairGames){available.set(a,available.get(a)+c);available.set(b,available.get(b)+c)}
+  function clinched(cutoff){
+   const possible=others.filter(k=>worst.get(k)+available.get(k)>=t.w);
+   if(possible.length<cutoff)return true;
+   if(others.filter(k=>worst.get(k)>=t.w).length>=cutoff)return false;
+   return !swlAnySubset(possible,cutoff,group=>{
+    const need=new Map(group.map(k=>[k,Math.max(0,t.w-worst.get(k))]));
+    return swlAssignRemaining(pairGames,others,need,true);
+   });
+  }
+  function eliminated(){
+   const max=bestWins+targetRemaining;
+   // To place in the top six, at least four opponents must finish <= target
+   // (ties may favor target); allocate every remaining opponent-v-opponent game.
+   const candidates=others.filter(k=>wins.get(k)<=max);
+   if(candidates.length<n-6)return true;
+   return !swlAnySubset(candidates,n-6,group=>swlAssignRemaining(pairGames,others,new Map(group.map(k=>[k,max-wins.get(k)])),false));
+  }
+  t.clinch=clinched(1)?'Z':clinched(2)?'Y':clinched(6)?'X':eliminated()?'E':'';
+ }
+}
+function swlRank2027(rows,h2h){
+ const pct=t=>t.w+t.l?t.w/(t.w+t.l):0;
+ rows.sort((a,b)=>pct(b)-pct(a));
+ for(let i=0;i<rows.length;){
+  let end=i+1;while(end<rows.length&&pct(rows[end])===pct(rows[i]))end++;
+  const group=rows.slice(i,end);
+  const mini=new Map(group.map(t=>{
+   let w=0,l=0;for(const other of group){if(other===t)continue;w+=h2h.get(t.key).get(other.key)||0;l+=h2h.get(other.key).get(t.key)||0}
+   return [t.key,{w,l}];
+  }));
+  const completeEnough=group.every(t=>{const r=mini.get(t.key);return r.w+r.l>0});
+  const hh=t=>{const r=mini.get(t.key);return completeEnough?r.w/(r.w+r.l):0};
+  const diff=t=>t.rf-t.ra;
+  group.sort((a,b)=>hh(b)-hh(a)||diff(b)-diff(a)||a.name.localeCompare(b.name));
+  for(let j=0;j<group.length;){
+   let e=j+1;while(e<group.length&&hh(group[e])===hh(group[j])&&diff(group[e])===diff(group[j]))e++;
+   for(let k=j;k<e;k++){group[k].rankStart=i+j+1;group[k].rankEnd=i+e}
+   j=e;
+  }
+  rows.splice(i,group.length,...group);i=end;
+ }
+ return rows;
+}
 function swl2027Standings(data,teamNames){
- const teams=new Map(teamNames.map(name=>[swlStandingsKey(name),{name,w:0,l:0,rf:0,ra:0}]));
- const ids=new Map(data.teams.map(t=>[String(t.id),swlStandingsKey(t.name||t.id)]));
- let counted=0;
+ const teams=new Map(teamNames.map(name=>[swlStandingsKey(name),{key:swlStandingsKey(name),name,w:0,l:0,rf:0,ra:0,clinch:''}]));
+ const keys=[...teams.keys()],h2h=new Map(keys.map(k=>[k,new Map()]));
+ const ids=new Map(data.teams.map(t=>[String(t.id),swlStandingsKey(t.name||t.id)])),seen=new Set();
+ let counted=0,valid=keys.length===10;
  for(const g of data.games){
   if(String(g.date||'').slice(0,4)!=='2027'||String(g.status||'').trim().toLowerCase()!=='final'||String(g.gameType||'').trim().toLowerCase()!=='regular season')continue;
-  if(g.homeScore==null||g.awayScore==null||String(g.homeScore).trim()===''||String(g.awayScore).trim()==='')continue;
+  const id=String(g.gameId||g.id||'');if(id&&seen.has(id)){valid=false;continue}if(id)seen.add(id);
+  if(g.homeScore==null||g.awayScore==null||String(g.homeScore).trim()===''||String(g.awayScore).trim()===''){valid=false;continue}
   const hs=Number(g.homeScore),as=Number(g.awayScore);
-  if(!Number.isInteger(hs)||!Number.isInteger(as)||hs<0||as<0||hs===as)continue;
+  if(!Number.isInteger(hs)||!Number.isInteger(as)||hs<0||as<0||hs===as){valid=false;continue}
   const home=teams.get(ids.get(String(g.homeTeamId))),away=teams.get(ids.get(String(g.awayTeamId)));
-  if(!home||!away||home===away)continue;
+  if(!home||!away||home===away){valid=false;continue}
   home.rf+=hs;home.ra+=as;away.rf+=as;away.ra+=hs;
-  if(hs>as){home.w++;away.l++}else{away.w++;home.l++}counted++;
+  const winner=hs>as?home:away,loser=hs>as?away:home;winner.w++;loser.l++;
+  const record=h2h.get(winner.key);record.set(loser.key,(record.get(loser.key)||0)+1);counted++;
  }
- return {rows:sortStandings([...teams.values()]),counted};
+ const remaining=[];
+ for(let i=0;i<keys.length;i++)for(let j=i+1;j<keys.length;j++){
+  const a=keys[i],b=keys[j],left=3-(h2h.get(a).get(b)||0)-(h2h.get(b).get(a)||0);
+  if(left<0)valid=false;else if(left)remaining.push([a,b,left]);
+ }
+ const rows=swlRank2027([...teams.values()],h2h);
+ if(valid&&counted)swlRaceStatus(rows,remaining);
+ return {rows,counted};
 }
 function swlScheduledTeams(){
  return [...new Set([...document.querySelectorAll('#swlScheduleWeeks .swl-series')].flatMap(e=>[e.dataset.teamA,e.dataset.teamB]).filter(Boolean))];
@@ -601,12 +777,16 @@ function swlRenderHomeStandings(snapshot){
  document.getElementById('swl-home-standings-title').textContent=year==='2026'?'Final 2026 standings':'2027 standings';
  document.getElementById('swl-home-standings-status').textContent=year==='2026'?'Regular season':'Live regular season';
  document.getElementById('swl-home-standings-link').dataset.season=year;
+ const hasResults=snapshot.rows.some(t=>Number(t.w)+Number(t.l)>0);
+ swlRenderPlayoffLegend('swl-home-playoff-legend',year,hasResults);
  const rows=snapshot.rows.map((t,i)=>{
   const a=document.createElement('a');a.className='p-standing-row';a.href='#standings';a.dataset.season=year;
   const label=(name,tag='span')=>{const e=document.createElement(tag);e.textContent=name;return e};
   const icon=standingsTeamIcon(t.name);icon.classList.add('p-home-standing-icon');
   const played=t.w+t.l;
-  a.append(label(i+1),icon,label(t.name,'strong'),label(t.w),label(t.l),label(played?(t.w/played).toFixed(3):'.000'));
+  const teamName=label(t.name,'strong');if(year==='2027'&&t.clinch)teamName.append(swlClinchBadge(t.clinch));
+  a.append(label(swlStandingRank(t,i,year)),icon,teamName,label(t.w),label(t.l),label(played?(t.w/played).toFixed(3):'.000'));
+  if(!(year==='2027'&&t.rankEnd>t.rankStart))swlMarkPlayoffPosition(a,a.firstElementChild,year,i+1,hasResults);
   return a;
  });
  document.getElementById('swl-home-standings-rows').replaceChildren(...rows);
@@ -646,7 +826,7 @@ async function loadLiveStandings(){
    const {rows,counted}=swl2027Standings(data,swlScheduledTeams());
    renderStandingsRows(rows);
    status.textContent=counted?counted+' finalized regular-season game'+(counted===1?'':'s')+' counted':'No finalized games yet';
-   document.getElementById('standingsFootnote').textContent='Only finalized games marked Regular Season count · refreshed automatically.';
+   document.getElementById('standingsFootnote').textContent='Only finalized regular-season games count · Tiebreakers: head-to-head record, then overall run differential · refreshed automatically.';
    return;
   }
   const standings=new Map();let counted=0;
